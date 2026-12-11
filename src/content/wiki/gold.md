@@ -5,11 +5,11 @@ description: Where to spend gold, what to save for, and how to make your early p
 category: gear-upgrades
 order: 3
 question: What should I spend gold on?
-answer: 'Gold pays for blessings, shrine healing, merchant offers, Forge actions and extra level-up rerolls after the two free rerolls. If you need Forge access, the Floor 13 blacksmith sells one token for 10,000 gold at Curse 1–5 or two for 20,000 gold at Curse 6–15. Keep enough for your current run before investing in gear. In normal mode, unused gold survives death.'
+answer: 'Gold pays for blessings, shrine healing, merchant offers, Forge actions and extra level-up rerolls after the two free rerolls. You can refine equipment up to +5 with just gold and Refine Stones. The Floor 13 blacksmith sells one Forge Token for 10,000 gold at Curse 1–5 or two for 20,000 gold at Curse 6–15. Keep enough gold for your current run. In normal mode, unused gold survives death.'
 faqId: gold
-reviewed: '2026-12-11'
-gameVersion: '4.5.0'
-sourceRef: 7d6c4ed222143a946b9bd748239ba3a706b315f4
+reviewed: '2026-12-12'
+gameVersion: '4.5.1'
+sourceRef: a0c2d79d7366c624ec7cde060bebc2c067c82ad9
 sources:
   - assets/js/dungeon.js
   - assets/js/forge.js
@@ -46,23 +46,23 @@ Our suggested priorities are:
 
 1. **Keep your run alive.** Healing can be a good use of gold when you are hurt and want to continue. Consider whether a blessing addresses a weakness in your build.
 2. **Consider equipment offers that could help.** Do not assume buying an item guarantees a better fit than your current gear.
-3. **Save for Forge access if you need it.** The Floor 13 blacksmith charges 10,000 gold for one token at Curse 1–5, or 20,000 gold for a two-token bundle at Curse 6–15.
+3. **Plan before buying Forge Tokens.** If you only want to refine gear up to +5, save your gold for the upgrades themselves.
 4. **Improve items worth keeping.** Once you find useful gear, compare the cost of refining it with the chance you will replace it soon.
 
 These are recommendations, not a required spending order. A healthy run and a nearly defeated character have different needs.
 
 ## How Forge Tokens work
 
-When your Forge is not unlocked, a **Forge Token provides access for one Forge action**. The blacksmith offer appears on Floor 13 for players who need that access.
+Since v4.5.1, refining equipment **up to and including +5** costs gold and Refine Stones only. If your Forge is locked, you spend **one Forge Token** each time you merge items, reroll equipment stats or refine an item to **+6 or higher**.
+
+The wandering blacksmith sells tokens on Floor 13 if your Forge is locked.
 
 | Current Curse | Offer | Total gold cost |
 | --- | --- | --- |
 | 1–5 | 1 Forge Token | 10,000 |
 | 6–15 | 2 Forge Tokens | 20,000 |
 
-The higher-Curse offer is a two-token bundle, not two tokens for the old single-token price.
-
-**The token does not replace the action's gold cost.** For example, refining without an existing Forge unlock requires a token, the displayed gold cost and the displayed Refine Stones. Players with Forge access do not spend a token, but still pay the action's normal resource costs.
+Unlocking the Forge removes the token cost. You still pay the gold and materials shown for each action.
 
 Read [How to refine items](/wiki/refining/) for the complete process.
 

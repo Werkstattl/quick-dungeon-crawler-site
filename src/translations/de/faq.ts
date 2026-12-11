@@ -27,7 +27,7 @@ export const germanFaq: Record<string, { question: string; answer: string }> = {
   gold: {
     question: 'Wofür lohnt es sich, Gold auszugeben?',
     answer:
-      'Mit Gold bezahlst du Segen, Heilung an Schreinen, Händlerangebote und Aktionen in der Schmiede. Beim Stufenaufstieg sind die ersten beiden neuen Würfe gratis, weitere kosten Gold. Der Schmied auf Etage 13 verkauft auf Fluchstufe 1 bis 5 einen Schmiede-Token für 10.000 Gold, auf Fluchstufe 6 bis 15 zwei für 20.000 Gold. Lass dir eine Reserve für den aktuellen Lauf. Im normalen Modus behältst du ungenutztes Gold nach dem Tod.',
+      'Mit Gold bezahlst du Segen, Heilung an Schreinen, Händlerangebote und Aktionen in der Schmiede. Beim Stufenaufstieg sind die ersten beiden neuen Würfe gratis, weitere kosten Gold. Zum Veredeln bis einschließlich +5 brauchst du nur Gold und Veredelungssteine. Der Schmied auf Etage 13 verkauft auf Fluchstufe 1 bis 5 einen Schmiede-Token für 10.000 Gold, auf Fluchstufe 6 bis 15 zwei für 20.000 Gold. Lass dir eine Reserve für den aktuellen Lauf. Im normalen Modus behältst du ungenutztes Gold nach dem Tod.',
   },
   'item-tiers': {
     question: 'Was sagt das Tier eines Gegenstands aus?',
@@ -37,7 +37,7 @@ export const germanFaq: Record<string, { question: string; answer: string }> = {
   refining: {
     question: 'Wie veredle ich einen Gegenstand?',
     answer:
-      'Öffne die Schmiede über das Amboss-Symbol, wähle „Veredeln“ und dann den Gegenstand. Prüfe die Vorschau und bestätige mit „Ausrüstung veredeln“. Du brauchst Gold und Veredelungssteine. Ist die Schmiede noch gesperrt, kostet die Aktion zusätzlich einen Schmiede-Token. Unter Level 100 ist bei +10 Schluss. Ausrüstung auf Level 100 kannst du mit Wächterkernen weiter veredeln.',
+      'Öffne die Schmiede über das Amboss-Symbol und wähle unter „Veredeln“ einen Gegenstand. Prüfe die Vorschau und bestätige mit „Ausrüstung veredeln“. Bis einschließlich +5 brauchst du nur Gold und Veredelungssteine. Bei gesperrter Schmiede brauchst du ab dem Schritt von +5 auf +6 zusätzlich einen Schmiede-Token pro Stufe. Unter Level 100 ist bei +10 Schluss. Ausrüstung auf Level 100 kannst du mit Wächterkernen weiter veredeln.',
   },
   curse: {
     question: 'Was ist die höchste Fluchstufe und wie schalte ich sie frei?',

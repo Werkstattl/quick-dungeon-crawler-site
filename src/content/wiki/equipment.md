@@ -7,9 +7,9 @@ order: 4
 question: What is the difference between item tiers?
 answer: "Tier is tied to the Curse level of regular dungeon drops and affects an item's potential stats. A higher tier gives more potential, but item level, rarity, rolled attributes and refining also matter. Compare the actual bonuses for your build before replacing an item just because its tier is higher."
 faqId: item-tiers
-reviewed: '2026-11-15'
-gameVersion: '4.4.6'
-sourceRef: 9ed3255910e378801af99199ec8928ee89c738a4
+reviewed: '2026-12-12'
+gameVersion: '4.5.1'
+sourceRef: a0c2d79d7366c624ec7cde060bebc2c067c82ad9
 sources:
   - assets/js/equipment.js
   - assets/js/progression.js
@@ -72,7 +72,7 @@ Our recommendation: judge upgrades by what changes on your character, then use t
 
 - **Merge:** combine three compatible items of the same tier and rarity to create an item of the next rarity. The output keeps their tier. Companion charms cannot be merged.
 - **Reroll:** generate a new set of attributes on an existing item. Locking stats preserves those values and raises the costs.
-- **Refine:** strengthen the existing item's stats. Items below level 100 stop at +10. Level 100 equipment can continue beyond +10 using Guardian Cores as well as gold and Refine Stones; those extra levels add a smaller bonus.
+- **Refine:** strengthen the existing item's stats with gold and Refine Stones. You can reach **+5 without Forge Tokens**. If your Forge is locked, each upgrade to +6 or higher also costs one token. Only level 100 equipment can go beyond +10. These extra levels require Guardian Cores and add a smaller bonus.
 
 Check the Forge's preview before committing. Each action has its own requirements, and merging consumes the selected inputs. See [the refining guide](/wiki/refining/) for a step-by-step upgrade.
 

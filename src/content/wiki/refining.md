@@ -1,15 +1,15 @@
 ---
 title: How to refine items
 navTitle: Refining & the Forge
-description: Improve a favourite item, find Refine Stones, and understand the costs before you use the Forge.
+description: Learn how to refine equipment to +5 without Forge Tokens, find Refine Stones and plan the cost of higher upgrades.
 category: gear-upgrades
 order: 5
 question: How do I refine items?
-answer: "Open the Forge using the anvil icon, select Refine, then choose an item. Check the next-level preview and confirm with Refine Equipment. You need gold and Refine Stones, plus a Forge Token for the action if your Forge is not unlocked. Equipment below level 100 stops at +10; level 100 equipment can go further using Guardian Cores."
+answer: 'Open the Forge with the anvil icon, choose an item under Refine and confirm with Refine Equipment. Up to and including +5, you only need gold and Refine Stones. If your Forge is locked, each upgrade from +6 onward also costs one Forge Token. Only level 100 equipment can go beyond +10, which requires Guardian Cores.'
 faqId: refining
-reviewed: '2026-11-15'
-gameVersion: '4.4.6'
-sourceRef: 9ed3255910e378801af99199ec8928ee89c738a4
+reviewed: '2026-12-12'
+gameVersion: '4.5.1'
+sourceRef: a0c2d79d7366c624ec7cde060bebc2c067c82ad9
 sources:
   - assets/js/forge.js
   - assets/js/equipment.js
@@ -25,13 +25,10 @@ related:
 
 ## Refine an item step by step
 
-1. **Open the Forge.** Use the anvil icon in the game's menu.
-2. **Select Refine.** The Forge has separate modes for Merge, Reroll Stats and Refine.
-3. **Choose an item.** You can select eligible equipment from your inventory or equipped items, including a companion charm.
-4. **Compare the preview.** The panel shows the current item, its next refine level and the resources needed.
-5. **Select Refine Equipment.** The upgrade is applied and the displayed costs are spent. The item stays selected while it can still be refined, and the next-level preview updates automatically. Check the new costs before upgrading again.
-
-If your Forge is not unlocked, you also need a **Forge Token for each action**. The token grants access to that action; you still pay its gold and material costs. When you need Forge access, the Floor 13 blacksmith sells one token for 10,000 gold at Curse 1–5, or two tokens for 20,000 gold at Curse 6–15.
+1. **Open the Forge.** Tap the anvil icon in the game's menu. The Forge opens on the **Refine** tab.
+2. **Choose an item.** You can select eligible equipment from your inventory or equipped items, including a companion charm.
+3. **Compare the preview.** The panel shows the current item, its next refine level and the resources needed.
+4. **Select Refine Equipment.** The upgrade is applied and the displayed costs are spent. The item stays selected while it can still be refined, and the next-level preview updates automatically. Check the new costs before upgrading again.
 
 ## What refining changes
 
@@ -56,13 +53,13 @@ These upgrades also require **Guardian Cores**, dropped by floor guardians from 
 
 ## What does it cost?
 
-The Refine Stone cost is **75% of the next refine level, rounded up**: +1 costs one stone, +4 costs three, and +10 costs eight. Taking an unrefined item all the way to +10 uses **45 stones** in total. This formula continues beyond +10.
+Since v4.5.1, you can refine each item **up to +5 without spending Forge Tokens**. You still pay gold and Refine Stones. If your Forge is locked, you spend one token per upgrade starting with the step **from +5 to +6**. You can [buy Forge Tokens on Floor 13](/wiki/gold/#how-forge-tokens-work). An unlocked Forge never uses tokens.
+
+The Refine Stone cost is **75% of the next refine level, rounded up**. For example, +1 costs one stone, +4 costs three, and +10 costs eight. Starting from +0, you need **13 stones to reach +5** or **45 stones to reach +10** in total. This formula continues beyond +10.
 
 The base gold cost is the greater of **2,500 gold** or the item's value × the next refine level × 3.75, rounded to the nearest whole gold. Beyond +10, this base is multiplied by **1.5 raised to (next refine level − 10)**, then rounded again. Use the cost shown in the Forge for the item you selected.
 
 Guardian Cores are only needed beyond +10. The cost is **1.25 raised to (next refine level − 11), rounded up**: +11 costs one core, +12 costs two, +13 costs two, and +14 costs two. Costs keep growing as refinement increases.
-
-Without an existing Forge unlock, remember to allow for one token per action as well.
 
 ## Where to find Refine Stones
 
@@ -79,7 +76,7 @@ Check these requirements:
 - An item is selected in **Refine** mode.
 - The item is below **+10**, or is **level 100** if you want to refine further.
 - You have enough gold and Refine Stones for the next level, plus Guardian Cores for upgrades beyond +10.
-- You have Forge access or a Forge Token available.
+- If you are upgrading to **+6 or higher** and your Forge is locked, you have a Forge Token available.
 
 ## Is it worth refining early gear?
 
