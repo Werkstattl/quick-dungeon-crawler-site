@@ -7,9 +7,9 @@ order: 3
 question: What should I spend gold on?
 answer: 'Gold pays for blessings, shrine healing, merchant offers, Forge actions and extra level-up rerolls after the two free rerolls. If you need Forge access, the Floor 13 blacksmith sells one token for 10,000 gold at Curse 1–5 or two for 20,000 gold at Curse 6–15. Keep enough for your current run before investing in gear. In normal mode, unused gold survives death.'
 faqId: gold
-reviewed: '2026-11-15'
-gameVersion: '4.4.6'
-sourceRef: 9ed3255910e378801af99199ec8928ee89c738a4
+reviewed: '2026-12-11'
+gameVersion: '4.5.0'
+sourceRef: 7d6c4ed222143a946b9bd748239ba3a706b315f4
 sources:
   - assets/js/dungeon.js
   - assets/js/forge.js
@@ -32,7 +32,8 @@ Gold has several uses throughout a run. Some spending opportunities appear as du
 | ---------------------------- | ---------------------------------------------------------------------------------------------- |
 | Statue of Blessing           | A stat bonus for the current run                                                               |
 | Healing shrine               | Health recovery                                                                                |
-| Wandering equipment merchant | An equipment offer on Floor 6                                                                  |
+| [Towns](/wiki/towns/)        | Inn stays in Emberbrook and Ironhaven, equipment in Emberbrook, or a single-use bomb in Ironhaven |
+| Wandering equipment merchant | An equipment offer on Floor 8                                                                  |
 | Wandering blacksmith         | A Forge Token offer on Floor 13 when the Forge is not unlocked                                 |
 | Level-up rerolls             | Another set of stat choices after the two free rerolls are used |
 | The Forge                    | Merging, rerolling or refining equipment, with additional requirements depending on the action |
