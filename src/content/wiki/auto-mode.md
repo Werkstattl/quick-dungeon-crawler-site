@@ -61,6 +61,7 @@ Disabling **Engage** leaves those event decisions for you. Other features, such 
 
 - **Stop at floor:** switches Auto Mode off and pauses exploration when you reach or pass the chosen floor. A new installation defaults to **20**; **0** disables this stop. If you try to enable Auto Mode at or above the target floor, it stops again immediately. Raise the target or use 0 to continue automatically.
 - **Stop when a new pet is found:** switches Auto Mode off and pauses exploration after a successful new companion find, so you can inspect it.
+- **Stop at villages:** see [Auto Mode and towns](/wiki/towns/#auto-mode-and-towns) for the stop and skip settings.
 - **Stop at level-up:** pauses exploration for your stat choice. Unlike the floor and pet stops, it does not switch the Auto Mode toggle off.
 
 With **Stop at level-up** disabled, you can set up to **three Level-up stats** in priority order. Auto Mode picks the highest-priority stat among the offered choices. If none is offered, it uses the available free rerolls; after those are exhausted, it picks the first offered option. It does **not** spend gold on additional rerolls. Without any priorities, it leaves the stat choice to you.

@@ -22,6 +22,8 @@ related:
 
 From Floor 2 onward, you choose a path at the start of each floor. Your choice changes the mix of exploration events for that floor.
 
+On Floors 5 and 10, [towns](/wiki/towns/) appear before the path choice.
+
 | Path          | What to expect                                                |
 | ------------- | ------------------------------------------------------------- |
 | **Balanced**  | The normal mix of everything.                                 |

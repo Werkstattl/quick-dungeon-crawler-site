@@ -9,6 +9,11 @@ export const germanFaq: Record<string, { question: string; answer: string }> = {
     answer:
       '„Ausgewogen“ bietet die übliche Mischung. Auf dem Pfad „Beute“ findest du mehr Schatztruhen und triffst auf weniger Gegner. „Zuflucht“ bringt mehr Schreine und noch weniger Gegner. Bei „Abstieg“ steigt die Chance, schnell die Tür zum nächsten Raum zu finden.',
   },
+  towns: {
+    question: 'Wo finde ich Emberbrook und Ironhaven?',
+    answer:
+      'Emberbrook liegt auf Etage 5, Ironhaven auf Etage 10. Beide Orte sind optionale Stopps vor der Pfadwahl. In beiden kannst du im Gasthaus rasten. Am Marktstand in Emberbrook gibt es Ausrüstung, und der Alchemist in Ironhaven verkauft eine Bombe zum einmaligen Einsatz.',
+  },
   'save-data': {
     question: 'Wie sichere ich meinen Spielstand oder übertrage ihn auf ein anderes Gerät?',
     answer:
