@@ -7,9 +7,9 @@ order: 3
 question: What do the different dungeon paths mean?
 answer: 'Balanced gives you the normal mix of everything. Spoils brings more treasure chests and fewer enemies. Sanctuary brings more shrines and even fewer enemies. Descent gives you a higher chance of quickly finding the door to the next room.'
 faqId: dungeon-paths
-reviewed: '2026-10-15'
-gameVersion: '4.3.6'
-sourceRef: 9a43889da32aebae59b1d91dfee8e577f88f5cd5
+reviewed: '2026-12-11'
+gameVersion: '4.5.0'
+sourceRef: 7d6c4ed222143a946b9bd748239ba3a706b315f4
 sources:
   - assets/js/dungeon.js
 related:
