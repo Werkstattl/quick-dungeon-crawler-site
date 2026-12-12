@@ -1,4 +1,5 @@
 ---
+import { wiki } from '../../translations/wiki'
 import DefaultLayout from '../../layouts/DefaultLayout.astro'
 import WikiSearch from './WikiSearch.astro'
 import WikiFaqs from './WikiFaqs.astro'
@@ -6,41 +7,32 @@ import { pages, pageLanguage } from '../../lib/languages'
 import '../../styles/wiki.css'
 
 const lang = pageLanguage(Astro.url)
-const de = lang === 'de'
-const title = de ? 'Häufige Fragen zu Quick Dungeon Crawler' : 'Frequently asked questions'
-const description = de
-  ? 'Antworten auf Fragen zu Fluchstufen, Gold, Ausrüstung, Hardcore, Glück und Begleitern in Quick Dungeon Crawler.'
-  : 'Quick answers about Curse, gold, refining, item tiers, Hardcore, Luck and companion unlocks in Quick Dungeon Crawler.'
-const parent = de ? { name: 'Startseite', path: pages.home.de } : { name: 'Wiki & Guides', path: '/wiki/' }
-const breadcrumbs = [...(de ? [] : [{ name: 'Home', path: '/' }]), parent, { name: 'FAQ', path: pages.faq[lang] }]
+const t = wiki[lang]
+const { faqTitle: title, faqDescription: description } = t
+const home = { name: t.home, path: pages.home[lang] }
+const parent = lang === 'en' ? { name: t.wiki, path: '/wiki/' } : home
+const breadcrumbs = [...(lang === 'en' ? [home] : []), parent, { name: t.faqCrumb, path: pages.faq[lang] }]
 ---
 
 <DefaultLayout {title} {description} {breadcrumbs}>
   <div class="wiki-faq-page container">
-    <nav class="wiki-breadcrumbs" aria-label={de ? 'Brotkrumennavigation' : 'Breadcrumb'}>
-      <a href={parent.path}>{parent.name}</a><span aria-hidden="true">/</span><span>FAQ</span>
+    <nav class="wiki-breadcrumbs" aria-label={t.breadcrumb}>
+      <a href={parent.path}>{parent.name}</a><span aria-hidden="true">/</span><span>{t.faqCrumb}</span>
     </nav>
     <header class="wiki-article-header">
-      <p class="wiki-eyebrow">{de ? 'Fragen aus der Community' : 'Asked by players'}</p>
+      <p class="wiki-eyebrow">{t.asked}</p>
       <h1 data-pagefind-meta="title">{title}</h1>
-      <p class="wiki-description">{de ? description : 'A quick answer now. A deeper guide when you need it.'}</p>
+      <p class="wiki-description">
+        {lang !== 'en' ? description : 'A quick answer now. A deeper guide when you need it.'}
+      </p>
     </header>
     <WikiSearch />
-    <div data-pagefind-body={de ? '' : undefined}><WikiFaqs /></div>
+    <div data-pagefind-body={lang !== 'en' ? '' : undefined}><WikiFaqs /></div>
     <p class="wiki-faq-more">
-      {
-        de ? (
-          <>
-            Neu im Dungeon? Lies den <a href={pages.firstRun.de}>Einsteigerguide</a> oder{' '}
-            <a href="https://discord.gg/U4DvQT3qfQ">frag auf Discord nach</a>.
-          </>
-        ) : (
-          <>
-            Looking for something else? <a href="/wiki/#browse-guides">Browse the guides</a> or{' '}
-            <a href="https://discord.gg/U4DvQT3qfQ">ask the community</a>.
-          </>
-        )
-      }
+      {t.faqMore}
+      <a href={lang === 'en' ? '/wiki/#browse-guides' : pages.firstRun[lang]}>{t.browseGuide}</a>
+      {t.or}{' '}
+      <a href="https://discord.gg/U4DvQT3qfQ">{t.ask}</a>.
     </p>
   </div>
 </DefaultLayout>

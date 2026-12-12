@@ -1,4 +1,5 @@
 ---
+import { home } from '../translations/home'
 import DefaultLayout from '@layouts/DefaultLayout.astro'
 import Hero from '@components/Hero.astro'
 import CallToAction from '@components/CallToAction.astro'
@@ -15,17 +16,12 @@ import { publisher } from '../lib/structured-data'
 import { pages, pageLanguage } from '../lib/languages'
 
 const lang = pageLanguage(Astro.url)
-const de = lang === 'de'
-const pageTitle = de
-  ? 'Quick Dungeon Crawler – Offline-Rollenspiel für Android, iOS und Mac'
-  : 'Quick Dungeon Crawler – Offline RPG for Android, iOS & Mac'
-const pageDescription = de
-  ? 'Erkunde Dungeons, sammle Ausrüstung und besiege Bosse. Spiele das kostenlose Roguelite-Rollenspiel auf Deutsch im Browser, auf Android, iPhone, iPad und Mac.'
-  : 'Play Quick Dungeon Crawler on Android, iPhone, iPad, Mac with Apple silicon or the web. A free offline roguelite RPG with no ads. Loot, die, repeat.'
+const t = home[lang]
+const { pageTitle, pageDescription } = t
 const trailerUrl = 'https://www.youtube.com/watch?v=CDArsS_qMyc'
 const siteUrl = Astro.site ?? new URL(Astro.url.origin)
 
-const formatDate = new Intl.DateTimeFormat(de ? 'de-DE' : 'en-GB', { dateStyle: 'long', timeZone: 'UTC' })
+const formatDate = new Intl.DateTimeFormat(t.dateLocale, { dateStyle: 'long', timeZone: 'UTC' })
 const reviewsBaseUrl = `${googlePlayUrl}&showAllReviews=true&gl=EU&hl=en_US&reviewId=`
 
 const reviews = [
@@ -87,10 +83,10 @@ const gameData = {
   url: siteUrl.href,
   image: new URL('/social-preview-image.png', siteUrl).href,
   description: pageDescription,
-  genre: ['Roguelite', 'Role-playing game', 'Dungeon crawler'],
-  gamePlatform: ['Android', 'iOS', 'iPadOS', 'macOS (Apple silicon)', 'Web browser'],
+  genre: ['Roguelite', t.rpg, t.dungeonCrawler],
+  gamePlatform: ['Android', 'iOS', 'iPadOS', 'macOS (Apple silicon)', t.browser],
   applicationCategory: 'GameApplication',
-  operatingSystem: 'Android, iOS, iPadOS, macOS (Apple silicon), Web browser',
+  operatingSystem: `Android, iOS, iPadOS, macOS (Apple silicon), ${t.browser}`,
   installUrl: [googlePlayUrl, appStoreUrl],
   sameAs: [googlePlayUrl, appStoreUrl, itchIoUrl],
   author: {
@@ -112,10 +108,8 @@ const gameData = {
   })),
   trailer: {
     '@type': 'VideoObject',
-    name: de ? 'Gameplay-Trailer zu Quick Dungeon Crawler' : 'Quick Dungeon Crawler gameplay trailer',
-    description: de
-      ? 'Ein Blick auf Kämpfe, Beute und Erkundung im Dungeon.'
-      : 'See the dungeon, combat, loot, and progression in action.',
+    name: t.trailerName,
+    description: t.trailerDescription,
     thumbnailUrl: new URL(trailerThumbnail.src, siteUrl).href,
     uploadDate: '2026-08-01T08:44:47Z',
     url: trailerUrl,
@@ -131,7 +125,7 @@ const structuredData = {
       name: 'Quick Dungeon Crawler',
       alternateName: 'Quick Dungeon Crawler on Demand',
       description: pageDescription,
-      inLanguage: ['en', 'de'],
+      inLanguage: Object.keys(pages.home),
       publisher,
       about: { '@id': gameData['@id'] },
     },
@@ -141,45 +135,33 @@ const structuredData = {
 const features = [
   {
     icon: 'lucide:dices',
-    title: de ? 'Jeder Lauf ist anders' : 'Endless randomized runs',
-    body: de
-      ? 'In jedem Lauf erwarten dich neue Etagen, Gegner und Beute. Im normalen Modus behältst du deine Ausrüstung und dein Gold, wenn du stirbst.'
-      : 'Each run has new floors, enemies and loot. In Normal mode, you keep your gear and gold when you die.',
+    title: t.runs,
+    body: t.runsText,
   },
   {
     icon: 'lucide:swords',
-    title: de ? 'Dein Held, dein Spielstil' : 'Build your character',
-    body: de
-      ? 'Wähle eine Klasse und eine passive Fähigkeit. Verteile deine Punkte und erhöhe die Fluchstufe, sobald du mehr Herausforderung suchst.'
-      : 'Pick a class, spend your stats, choose a passive — and take a Curse when you want a harder run.',
+    title: t.character,
+    body: t.characterText,
   },
   {
     icon: 'lucide:hammer',
-    title: de ? 'Ausrüstung nach Maß' : 'Forge your gear',
-    body: de
-      ? 'In der Schmiede kannst du Ausrüstung veredeln, Werte neu würfeln und gute Werte sperren. So bereitest du dich auf den nächsten Boss vor.'
-      : 'Upgrade, reroll and lock equipment stats in the Forge to push your build past the next boss.',
+    title: t.forge,
+    body: t.forgeText,
   },
   {
     icon: 'lucide:paw-print',
-    title: de ? 'Begleiter im Kampf' : 'Fight with companions',
-    body: de
-      ? 'Rufe einen Begleiter an deine Seite. Er kämpft mit dir und bringt eigene Boni für deinen Lauf mit.'
-      : 'Summon companions that fight at your side and add bonuses to the rest of your run.',
+    title: t.companions,
+    body: t.companionsText,
   },
   {
     icon: 'lucide:wifi-off',
-    title: de ? 'Offline spielen' : 'Plays offline',
-    body: de
-      ? 'Einmal geladen, läuft das Spiel auf deinem Gerät. So kannst du auch im Zug oder im Flugzeug weiterspielen.'
-      : 'Once loaded, the whole game runs on your device — on the train, on a plane, anywhere.',
+    title: t.offline,
+    body: t.offlineText,
   },
   {
     icon: 'lucide:heart-handshake',
-    title: de ? 'Werbefrei und kostenlos' : 'No ads, no paywalls',
-    body: de
-      ? 'Quick Dungeon Crawler ist Open Source. Du spielst kostenlos, ohne Werbung, Pflichtkäufe oder Tracking.'
-      : 'Free and 100% open-source, with no ads, no forced purchases and no tracking.',
+    title: t.free,
+    body: t.freeText,
   },
 ]
 ---
@@ -192,20 +174,16 @@ const features = [
       <div class="mx-auto grid max-w-4xl items-center gap-6 md:grid-cols-2 md:gap-12">
         <div class="text-center md:text-left">
           <h2 id="encounter-heading" class="text-4xl sm:text-5xl md:text-6xl">
-            {de ? 'Kämpfen oder fliehen?' : 'Engage or flee?'}
+            {t.encounter}
           </h2>
           <p class="mt-4 text-xl">
-            {de
-              ? 'Gleich im ersten Raum versperrt ein Skelettritter Rowan und dem Wolfswelpen den Weg.'
-              : 'In the very first room, a Skeleton Knight blocks the path ahead of Rowan and the Wolf Pup.'}
+            {t.encounterText}
           </p>
         </div>
         <Image
           class="h-auto w-full max-w-xs justify-self-center rounded-lg border border-solid border-current"
           src={explorationScreenshot}
-          alt={de
-            ? 'Spielszene auf Etage 1 mit den Optionen „Engage“ (kämpfen) und „Flee“ (fliehen).'
-            : 'Floor 1 encounter log with the Engage and Flee options below the Skeleton Knight encounter.'}
+          alt={t.encounterAlt}
           width={540}
           height={960}
           decoding="async"
@@ -217,17 +195,14 @@ const features = [
   <section class="my-16" aria-labelledby="wiki-heading">
     <div class="container">
       <div class="rounded-xl border border-solid border-current p-6 sm:p-10">
-        <p class="mb-3 text-sm font-semibold tracking-widest uppercase">{de ? 'Wiki & Spieltipps' : 'Wiki & Guides'}</p>
+        <p class="mb-3 text-sm font-semibold tracking-widest uppercase">{t.wiki}</p>
         <h2 id="wiki-heading" class="text-3xl sm:text-4xl">
-          {de ? 'Dein erster Lauf im Dungeon' : 'Your next run starts with a little know-how.'}
+          {t.wikiHeading}
         </h2>
         <p class="mt-4 max-w-3xl">
           {
-            de ? (
-              <>
-                Welche Ausrüstung lohnt sich? Was bleibt dir, wenn du stirbst? Der Einsteigerguide begleitet dich durch
-                deinen ersten Lauf. In den FAQ findest du Antworten zu Fluchstufen, Gold und Begleitern.
-              </>
+            lang !== 'en' ? (
+              home[lang].wikiIntro
             ) : (
               <>
                 New to the dungeon? Get help with <a href="/wiki/curse/">Curse</a>, <a href="/wiki/gold/">gold</a>,{' '}
@@ -238,9 +213,9 @@ const features = [
           }
         </p>
         <div class="mt-6 flex flex-wrap gap-x-8 gap-y-4">
-          <a href="/wiki/">{de ? 'Zum englischen Wiki →' : 'Explore the wiki →'}</a>
-          <a href={pages.firstRun[lang]}>{de ? 'Zum Einsteigerguide' : 'Read the beginner guide'}</a>
-          <a href={pages.faq[lang]}>{de ? 'Zu den häufigen Fragen' : 'Quick answers'}</a>
+          <a href="/wiki/">{t.wikiLink}</a>
+          <a href={pages.firstRun[lang]}>{t.guideLink}</a>
+          <a href={pages.faq[lang]}>{t.faqLink}</a>
         </div>
       </div>
     </div>
@@ -251,14 +226,10 @@ const features = [
       <div class="mx-auto max-w-5xl">
         <div class="mb-8 text-center">
           <h2 id="gameplay-trailer-heading" class="text-4xl sm:text-5xl md:text-6xl">
-            {de ? 'Der Gameplay-Trailer' : 'Watch the gameplay trailer'}
+            {t.trailer}
           </h2>
           <p class="mt-4 text-xl">
-            {
-              de
-                ? 'Schau dir an, wie du kämpfst, Beute sammelst und deinen Helden ausrüstest.'
-                : 'See the dungeon, combat, loot, and progression in action.'
-            }
+            {t.trailerText}
           </p>
         </div>
         <a
@@ -266,9 +237,7 @@ const features = [
           href={trailerUrl}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={de
-            ? 'Gameplay-Trailer auf YouTube ansehen (öffnet in einem neuen Tab)'
-            : 'Watch the Quick Dungeon Crawler gameplay trailer on YouTube (opens in a new tab)'}
+          aria-label={t.trailerLabel}
         >
           <Image
             class="h-full w-full object-cover transition-transform duration-200 group-hover:scale-[1.02]"
@@ -292,7 +261,7 @@ const features = [
         </a>
         <p class="mt-4 text-center">
           <ExternalLink href={trailerUrl}>
-            {de ? 'Auf YouTube ansehen' : 'Watch on YouTube'}
+            {t.youtube}
           </ExternalLink>
         </p>
       </div>
@@ -303,14 +272,10 @@ const features = [
     <div class="container">
       <div class="mb-12 text-center">
         <h2 id="why-play-heading" class="text-4xl sm:text-5xl md:text-6xl">
-          {de ? 'Was dich im Dungeon erwartet' : "Why you'll keep coming back"}
+          {t.why}
         </h2>
         <p class="mt-4 text-xl">
-          {
-            de
-              ? 'Ein Roguelite-Rollenspiel für die Kaffeepause und für lange Abende.'
-              : 'A full roguelite RPG that fits into a coffee break.'
-          }
+          {t.whyText}
         </p>
       </div>
       <div class="grid grid-cols-1 gap-12 md:grid-cols-2 xl:grid-cols-3">
@@ -329,24 +294,17 @@ const features = [
     <div class="container">
       <div class="mb-12 text-center">
         <h2 id="player-reviews-heading" class="text-4xl sm:text-5xl md:text-6xl">
-          {de ? 'Das sagen Spielerinnen und Spieler' : 'Player reviews'}
+          {t.reviews}
         </h2>
         <p class="mt-4 text-xl">
-          {
-            de
-              ? '4,6 von 5 Sternen bei über 300 Bewertungen auf Google Play'
-              : 'Rated 4.6★ by 300+ players on Google Play'
-          }
+          {t.score}
         </p>
       </div>
       <ul class="grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-3">
         {
           reviews.map((review) => (
             <li class="review-card flex flex-col gap-4 rounded-lg border border-solid p-6">
-              <p
-                class="text-lg"
-                aria-label={de ? `${review.rating} von 5 Sternen` : `Rated ${review.rating} out of 5 stars`}
-              >
+              <p class="text-lg" aria-label={t.rating.replace('{rating}', String(review.rating))}>
                 <span aria-hidden="true">{'★'.repeat(review.rating) + '☆'.repeat(5 - review.rating)}</span>
               </p>
               <blockquote lang="en" class="grow text-lg italic">
@@ -357,7 +315,7 @@ const features = [
                   {review.author} · <time datetime={review.date}>{formatDate.format(new Date(review.date))}</time>
                 </cite>
                 <p class="mt-2">
-                  <ExternalLink href={review.link}>{de ? 'Auf Google Play lesen' : 'Read on Google Play'}</ExternalLink>
+                  <ExternalLink href={review.link}>{t.readReview}</ExternalLink>
                 </p>
               </footer>
             </li>
@@ -365,11 +323,7 @@ const features = [
         }
       </ul>
       <p class="mt-8 text-center text-sm italic">
-        {
-          de
-            ? 'Ausgewählte 5-Sterne-Bewertungen von Google Play im englischen Original.'
-            : 'A selection of 5★ reviews from Google Play.'
-        }
+        {t.reviewNote}
       </p>
     </div>
   </section>
@@ -377,24 +331,20 @@ const features = [
   <section class="my-32" aria-labelledby="game-screenshots-heading">
     <div class="container">
       <h2 id="game-screenshots-heading" class="mb-12 text-center text-4xl sm:text-5xl md:text-6xl">
-        {de ? 'Ein Blick ins Spiel' : 'See the game in action'}
+        {t.screenshots}
       </h2>
       <div class="mx-auto grid max-w-3xl grid-cols-1 gap-6 sm:grid-cols-2">
         {
           [
             {
               src: bossCombatScreenshot,
-              caption: de ? 'Im Kampf gegen die Ameisenkönigin' : 'Face the Ant Queen',
-              alt: de
-                ? 'Rowan und der Wolfswelpe greifen Llyrrad in einer von Fackeln beleuchteten Gruft an.'
-                : 'Llyrrad guards a torchlit crypt as Rowan and the Wolf Pup attack.',
+              caption: t.queen,
+              alt: t.queenAlt,
             },
             {
               src: characterBuildScreenshot,
-              caption: de ? 'So sieht ein Paladin aus' : 'Build your Paladin',
-              alt: de
-                ? 'Die Charakteransicht des Paladins zeigt Heilung, Grundwerte, die passive Fähigkeit „Herz des Paladins“ und die Fluchstufe.'
-                : 'The Paladin build screen shows healing, core stats, the Paladin’s Heart passive and Curse level.',
+              caption: t.paladin,
+              alt: t.paladinAlt,
             },
           ].map(({ src, caption, alt }) => (
             <figure class="m-0">
@@ -417,16 +367,16 @@ const features = [
 
   <section class="mt-32 mb-8">
     <div class="container">
-      <h2 class="mb-16 text-6xl">{de ? 'Das Spiel in Zahlen' : 'Impact in numbers'}</h2>
-      <div class="grid grid-cols-1 gap-12 sm:grid-cols-2 md:grid-cols-4">
-        <Counter count="30+" title={de ? 'Sterne' : 'Stars'} sub={de ? 'auf GitHub' : 'On GitHub'} />
-        <Counter count="36" title={de ? 'Sprachen' : 'Languages'} sub={de ? 'im Spiel' : 'In game'} />
-        <Counter count={de ? '10.000+' : '10K+'} title="Downloads" sub={de ? 'bei Google Play' : 'On Google Play'} />
-        <Counter count="3+" title={de ? 'Jahre' : 'Years'} sub={de ? 'in Entwicklung' : 'In development'} />
+      <h2 class="mb-16 text-6xl">{t.numbers}</h2>
+      <div class="grid grid-cols-1 gap-12 wrap-anywhere sm:grid-cols-2 md:grid-cols-4">
+        <Counter count="30+" title={t.stars} sub={t.github} />
+        <Counter count="36" title={t.languages} sub={t.inGame} />
+        <Counter count={t.downloadCount} title={t.downloads} sub={t.googlePlay} />
+        <Counter count="3+" title={t.years} sub={t.development} />
       </div>
     </div>
   </section>
-  <CallToAction showBrowserPlay title={de ? 'Quick Dungeon Crawler spielen' : 'Play Quick Dungeon Crawler'} />
+  <CallToAction showBrowserPlay title={t.play} />
 </DefaultLayout>
 
 <style>

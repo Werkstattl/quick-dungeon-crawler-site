@@ -1,0 +1,22 @@
+---
+import { getEntry } from 'astro:content'
+import WikiArticle from '../../../components/wiki/WikiArticle.astro'
+import { additionalLanguages, pages } from '../../../lib/languages'
+
+export function getStaticPaths() {
+  return additionalLanguages.map(lang => ({
+    params: { locale: lang.toLowerCase(), guide: pages.firstRun[lang].split('/')[3] },
+  }))
+}
+
+const guides = import.meta.glob<import('astro').MarkdownInstance<Record<string, string>>>('../../../translations/*/guide.md')
+const { Content, frontmatter, getHeadings } = await guides[`../../../translations/${Astro.params.locale}/guide.md`]()
+
+const article = await getEntry('wiki', 'getting-started')
+if (!article) throw new Error('Missing source guide: getting-started')
+---
+
+<WikiArticle
+  {article}
+  translation={{ Content, headings: getHeadings(), title: frontmatter.title, description: frontmatter.description }}
+/>

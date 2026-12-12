@@ -1,4 +1,5 @@
 ---
+import { shell } from '../translations/shell'
 import { pageLanguage } from '../lib/languages'
 
 /**
@@ -13,12 +14,13 @@ interface Props {
   class?: string
 }
 
-const de = pageLanguage(Astro.url) === 'de'
+const t = shell[pageLanguage(Astro.url)]
 const { class: className } = Astro.props
 ---
 
-<button class:list={[className, 'responsive-toggle']} aria-expanded="false" aria-label={de ? 'Menü öffnen' : 'Open menu navigation'}>
-  <span>{de ? 'Menü' : 'Menu'}</span>
+<button class:list={[className, 'responsive-toggle']} aria-expanded="false" aria-label={t.openMenu}
+  data-open-menu={t.openMenu} data-menu={t.menu} data-close-menu={t.closeMenu} data-close={t.close}>
+  <span>{t.menu}</span>
   <svg width="26" height="21" aria-hidden="true" fill="var(--link-color)" xmlns="http://www.w3.org/2000/svg"
     ><path
       d="M2 1.667h24m-24 8h24m-24 8h24"
@@ -32,10 +34,12 @@ const { class: className } = Astro.props
 <script>
   document.addEventListener('astro:page-load', () => {
     // variables
-    const responsiveToggle = document.querySelector('.responsive-toggle')
+    const responsiveToggle = document.querySelector<HTMLButtonElement>('.responsive-toggle')
     if (!responsiveToggle) return
 
-    const de = document.documentElement.lang === 'de'
+    const t = responsiveToggle.dataset
+    if (!t.menu || !t.close || !t.openMenu || !t.closeMenu) return
+    const { menu, close, openMenu: openLabel, closeMenu: closeLabel } = t
 
     // functions
     const openMenu = (toggle: Element) => {
@@ -43,9 +47,9 @@ const { class: className } = Astro.props
       const icon = toggle.querySelector('svg')
       if (!text || !icon) return
 
-      text.textContent = de ? 'Schließen' : 'Close'
+      text.textContent = close
       toggle.setAttribute('aria-expanded', 'true')
-      toggle.setAttribute('aria-label', de ? 'Menü schließen' : 'Close menu navigation')
+      toggle.setAttribute('aria-label', closeLabel)
       icon.innerHTML = `<path d="M10 10 2 2m8 8 8 8m-8-8 8-8m-8 8-8 8" stroke="var(--foreground-color)" stroke-width="2.667" stroke-linecap="round" stroke-linejoin="round"/>`
     }
 
@@ -54,9 +58,9 @@ const { class: className } = Astro.props
       const icon = toggle.querySelector('svg')
       if (!text || !icon) return
 
-      text.textContent = de ? 'Menü' : 'Menu'
+      text.textContent = menu
       toggle.setAttribute('aria-expanded', 'false')
-      toggle.setAttribute('aria-label', de ? 'Menü öffnen' : 'Open menu navigation')
+      toggle.setAttribute('aria-label', openLabel)
       icon.innerHTML = `<path d="M2 1.667h24m-24 8h24m-24 8h24" stroke="var(--foreground-color)" stroke-width="2.667" stroke-linecap="round" stroke-linejoin="round"/>`
     }
 

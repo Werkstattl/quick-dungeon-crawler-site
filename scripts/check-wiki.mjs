@@ -26,8 +26,9 @@ const htmlFiles = (directory) =>
     return entry.isDirectory() ? htmlFiles(path) : entry.name.endsWith('.html') ? [path] : []
   })
 const englishWiki = htmlFiles(join(root, 'wiki'))
-const germanPages = htmlFiles(join(root, 'de'))
-const pages = [...englishWiki, ...germanPages]
+const locales = ['de', 'es', 'fr', 'pl', 'pt-BR', 'ru']
+const localizedPages = locales.flatMap(lang => htmlFiles(join(root, lang.toLowerCase())))
+const pages = [...englishWiki, ...localizedPages]
 let checkedLinks = 0
 const indexedPages = []
 
@@ -116,28 +117,35 @@ assert.equal(
   indexedPages.length,
   'Search index must contain every guide and exclude non-guide pages',
 )
-for (const path of germanPages) {
-  const nodes = documentFor(path)
-  const urlFor = (nodes, lang) => nodes.find(node => node.tagName === 'link' && attr(node, 'hreflang') === lang)
-  const germanUrl = attr(urlFor(nodes, 'de'), 'href')
-  const englishUrl = attr(urlFor(nodes, 'en'), 'href')
-  const canonical = nodes.find(node => node.tagName === 'link' && attr(node, 'rel') === 'canonical')
-  assert.equal(attr(nodes.find(node => node.tagName === 'html'), 'lang'), 'de')
-  assert.equal(germanUrl, attr(canonical, 'href'))
-  assert.equal(attr(urlFor(nodes, 'x-default'), 'href'), englishUrl)
-  const englishNodes = documentFor(join(root, new URL(englishUrl).pathname, 'index.html'))
-  assert.equal(attr(urlFor(englishNodes, 'de'), 'href'), germanUrl, 'Expected reciprocal hreflang')
-  for (const [source, lang, destination] of [[nodes, 'en', englishUrl], [englishNodes, 'de', germanUrl]]) {
-    assert.ok(source.some(node => node.tagName === 'a' && attr(node, 'hreflang') === lang &&
-      attr(node, 'href') === new URL(destination).pathname), 'Missing visible language switch')
+const sitemap = readFileSync(join(root, 'sitemap-0.xml'), 'utf8')
+for (const lang of locales) {
+  const dir = lang.toLowerCase()
+  const files = htmlFiles(join(root, dir))
+  assert.equal(files.length, 3, `Expected home, guide and FAQ for ${lang}`)
+  for (const path of files) {
+    const nodes = documentFor(path)
+    const alternate = (source, code) => attr(source.find(node => node.tagName === 'link' && attr(node, 'hreflang') === code), 'href')
+    const url = alternate(nodes, lang)
+    const canonical = nodes.find(node => node.tagName === 'link' && attr(node, 'rel') === 'canonical')
+    assert.equal(attr(nodes.find(node => node.tagName === 'html'), 'lang'), lang)
+    assert.equal(url, attr(canonical, 'href'))
+    assert.ok(sitemap.includes(`<loc>${url}</loc>`), `Missing sitemap entry: ${url}`)
+    assert.equal(alternate(nodes, 'x-default'), alternate(nodes, 'en'))
+    for (const code of ['en', ...locales]) {
+      const target = new URL(alternate(nodes, code)).pathname
+      const other = documentFor(join(root, target, 'index.html'))
+      assert.equal(alternate(other, lang), url, `Missing reciprocal link from ${target}`)
+      assert.ok(nodes.some(node => node.tagName === 'a' && attr(node, 'hreflang') === code &&
+        attr(node, 'href') === target), `Missing language switch to ${target}`)
+    }
   }
+  const faq = documentFor(join(root, dir, 'wiki/faq/index.html'))
+  for (const question of questions) {
+    assert.ok(faq.some(node => node.tagName === 'details' && attr(node, 'id') === attr(question, 'id')),
+      `Missing ${lang} FAQ: ${attr(question, 'id')}`)
+  }
+  assert.equal(indexEntry.languages[dir].page_count, 2, `Missing search pages for ${lang}`)
 }
-const germanFaq = documentFor(join(root, 'de/wiki/faq/index.html'))
-for (const question of questions) {
-  assert.ok(germanFaq.some(node => node.tagName === 'details' && attr(node, 'id') === attr(question, 'id')),
-    `Missing German FAQ: ${attr(question, 'id')}`)
-}
-assert.equal(indexEntry.languages.de.page_count, 2, 'German guide and FAQ must be searchable')
 console.log(
   `Wiki checks passed: ${pages.length} pages, ${checkedLinks} internal links, ${questions.length} shared FAQs, ${indexedPages.length} searchable guides.`,
 )

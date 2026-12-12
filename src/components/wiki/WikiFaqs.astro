@@ -1,14 +1,16 @@
 ---
-import { germanFaq } from '../../translations/de/faq'
+import { wiki } from '../../translations/wiki'
+import { localizedFaq } from '../../translations/faqs'
 import { pages, pageLanguage } from '../../lib/languages'
 import { getWikiArticles, wikiUrl } from '../../lib/wiki'
-const de = pageLanguage(Astro.url) === 'de'
+const lang = pageLanguage(Astro.url)
+const t = wiki[lang]
 const articles = await getWikiArticles()
 const entries = articles.flatMap(({ id, data }) => {
-  const entry = de ? germanFaq[data.faqId] : data
+  const entry = lang === 'en' ? data : localizedFaq[lang][data.faqId]
   if (!entry) return []
-  const translated = de && id === 'getting-started'
-  const guide = translated ? pages.firstRun.de : wikiUrl(id)
+  const translated = lang !== 'en' && id === 'getting-started'
+  const guide = translated ? pages.firstRun[lang] : wikiUrl(id)
   return [{ ...entry, id: data.faqId, guide, translated }]
 })
 ---
@@ -21,9 +23,9 @@ const entries = articles.flatMap(({ id, data }) => {
         <div class="wiki-faq-answer">
           <p>{entry.answer}</p>
           <div class="wiki-faq-links">
-            <a href={`${entry.guide}#quick-answer`}>{de ? (entry.translated ? 'Zum Einsteigerguide →' : 'Zum ausführlichen Guide (Englisch) →') : 'Read the full guide →'}</a>
-            <a href={`#${entry.id}`} aria-label={de ? `Direktlink: ${entry.question}` : `Direct link: ${entry.question}`}>
-              {de ? 'Link zu dieser Antwort' : 'Link to this answer'}
+            <a href={`${entry.guide}#quick-answer`}>{entry.translated ? t.guideLink : t.fullGuide} →</a>
+            <a href={`#${entry.id}`} aria-label={`${t.direct} ${entry.question}`}>
+              {t.answerLink}
             </a>
           </div>
         </div>

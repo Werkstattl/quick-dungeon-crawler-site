@@ -1,7 +1,8 @@
 ---
+import { wiki } from '../../translations/wiki'
 import type { MarkdownInstance, MarkdownHeading } from 'astro'
 import { pages, pageLanguage } from '../../lib/languages'
-import { germanFaq } from '../../translations/de/faq'
+import { localizedFaq } from '../../translations/faqs'
 import { getEntries, render, type CollectionEntry } from 'astro:content'
 import DefaultLayout from '../../layouts/DefaultLayout.astro'
 import WikiNavigation from './WikiNavigation.astro'
@@ -20,16 +21,17 @@ interface Props {
   }
 }
 const { article, translation } = Astro.props
-const de = pageLanguage(Astro.url) === 'de'
+const lang = pageLanguage(Astro.url)
+const t = wiki[lang]
 const { Content, headings } = translation ?? (await render(article))
 const { title, description } = translation ?? article.data
-const { question, answer } = de ? germanFaq[article.data.faqId] : article.data
-const related = de ? [] : await getEntries(article.data.related)
+const { question, answer } = lang === 'en' ? article.data : localizedFaq[lang][article.data.faqId]
+const related = lang !== 'en' ? [] : await getEntries(article.data.related)
 const category = wikiCategories.find((category) => category.id === article.data.category)!
 const siteUrl = Astro.site ?? Astro.url
 const path = Astro.url.pathname
 const pageUrl = new URL(path, siteUrl).href
-const categoryLabel = de ? 'Einstieg' : category.title
+const categoryLabel = lang === 'en' ? category.title : t.start
 const structuredData = {
   '@type': 'Article',
   '@id': `${pageUrl}#article`,
@@ -45,21 +47,22 @@ const structuredData = {
   author: publisher,
   publisher,
   articleSection: categoryLabel,
-  inLanguage: pageLanguage(Astro.url),
+  inLanguage: lang,
   about: { '@id': new URL('/#game', siteUrl).href },
 }
-const breadcrumbs = de
-  ? [
-      { name: 'Startseite', path: pages.home.de },
-      { name: title, path },
-    ]
-  : [
-      { name: 'Home', path: '/' },
-      { name: 'Wiki & Guides', path: '/wiki/' },
-      { name: category.title, path: `/wiki/#category-${category.id}` },
-      { name: title, path: wikiUrl(article.id) },
-    ]
-const reviewed = new Date(`${article.data.reviewed}T12:00:00Z`).toLocaleDateString(de ? 'de-DE' : 'en-GB', {
+const breadcrumbs =
+  lang !== 'en'
+    ? [
+        { name: t.home, path: pages.home[lang] },
+        { name: title, path },
+      ]
+    : [
+        { name: 'Home', path: '/' },
+        { name: 'Wiki & Guides', path: '/wiki/' },
+        { name: category.title, path: `/wiki/#category-${category.id}` },
+        { name: title, path: wikiUrl(article.id) },
+      ]
+const reviewed = new Date(`${article.data.reviewed}T12:00:00Z`).toLocaleDateString(lang === 'en' ? 'en-GB' : lang, {
   day: 'numeric',
   month: 'long',
   year: 'numeric',
@@ -69,7 +72,7 @@ const issueUrl = new URL('https://github.com/Werkstattl/quick-dungeon-crawler-si
 issueUrl.searchParams.set('title', `Wiki: ${title}`)
 issueUrl.searchParams.set(
   'body',
-  `Page: https://quickdungeoncrawler.com${path}\nGame version: ${article.data.gameVersion}\n\nWhat needs correcting or explaining?\n`,
+  `${t.page}: https://quickdungeoncrawler.com${path}\n${t.version}: ${article.data.gameVersion}\n\n${t.issue}\n`,
 )
 ---
 
@@ -78,25 +81,21 @@ issueUrl.searchParams.set(
     <aside class="wiki-sidebar"><WikiNavigation current={article.id} /></aside>
     <div class="wiki-reader-main">
       <details class="wiki-mobile-nav">
-        <summary>{de ? 'Wiki-Themen anzeigen' : 'Browse wiki topics'}</summary><WikiNavigation current={article.id} />
+        <summary>{t.browse}</summary><WikiNavigation current={article.id} />
       </details>
-      <nav class="wiki-breadcrumbs" aria-label={de ? 'Brotkrumennavigation' : 'Breadcrumb'}>
+      <nav class="wiki-breadcrumbs" aria-label={t.breadcrumb}>
         {
-          de ? (
+          lang !== 'en' ? (
             <>
-              <>
-                <a href={pages.home.de}>Startseite</a>
-                <span aria-hidden="true">/</span>
-                <span>Einsteigerguide</span>
-              </>
+              <a href={pages.home[lang]}>{t.home}</a>
+              <span aria-hidden="true">/</span>
+              <span>{t.guide}</span>
             </>
           ) : (
             <>
-              <>
-                <a href="/wiki/">Wiki</a>
-                <span aria-hidden="true">/</span>
-                <a href={`/wiki/#category-${category.id}`}>{category.title}</a>
-              </>
+              <a href="/wiki/">Wiki</a>
+              <span aria-hidden="true">/</span>
+              <a href={`/wiki/#category-${category.id}`}>{category.title}</a>
             </>
           )
         }
@@ -108,19 +107,17 @@ issueUrl.searchParams.set(
           <h1 data-pagefind-meta="title">{title}</h1>
           <p class="wiki-description">{description}</p>
           <p class="wiki-review" data-pagefind-ignore>
-            {de ? 'Geprüft für Version ' : 'Checked for v'}{article.data.gameVersion}<span aria-hidden="true">
-              ·
-            </span>{de ? 'Stand' : 'Reviewed'}
+            {t.checked}{article.data.gameVersion}<span aria-hidden="true"> · </span>{t.reviewed}
             <time datetime={article.data.reviewed}>{reviewed}</time>
           </p>
         </header>
         <section class="wiki-quick-answer" aria-labelledby="quick-answer">
-          <h2 id="quick-answer">{de ? 'Kurz erklärt' : 'Quick answer'}</h2>
+          <h2 id="quick-answer">{t.quickAnswer}</h2>
           <p><strong>{question}</strong></p>
           <p>{answer}</p>
         </section>
         <details class="wiki-toc" open data-pagefind-ignore>
-          <summary>{de ? 'Auf dieser Seite' : 'On this page'}</summary>
+          <summary>{t.toc}</summary>
           <ul>
             {
               headings
@@ -136,12 +133,12 @@ issueUrl.searchParams.set(
         <div class="wiki-prose"><Content /></div>
       </article>
       <section class="wiki-related" aria-labelledby="related-heading">
-        <h2 id="related-heading">{de ? 'Mehr zum Spiel' : 'Keep exploring'}</h2>
+        <h2 id="related-heading">{t.related}</h2>
         <ul>
           {
-            de ? (
+            lang !== 'en' ? (
               <li>
-                <a href={pages.faq.de}>Häufige Fragen zum Spiel →</a>
+                <a href={pages.faq[lang]}>{t.relatedFaq} →</a>
               </li>
             ) : (
               related.map((entry) => (
@@ -158,28 +155,15 @@ issueUrl.searchParams.set(
       </section>
       <footer class="wiki-article-footer">
         <p>
-          {
-            de ? (
-              <>
-                Ist etwas unklar oder veraltet? <a href={issueUrl.href}>Schlage eine Korrektur vor</a> oder{' '}
-                <a href="https://discord.gg/U4DvQT3qfQ">frage auf Discord nach</a>.
-              </>
-            ) : (
-              <>
-                Something unclear or out of date? <a href={issueUrl.href}>Suggest a correction</a> or{' '}
-                <a href="https://discord.gg/U4DvQT3qfQ">ask the community</a>.
-              </>
-            )
-          }
+          {t.feedback}
+          <a href={issueUrl.href}>{t.correction}</a>
+          {t.or}{' '}
+          <a href="https://discord.gg/U4DvQT3qfQ">{t.community}</a>.
         </p>
         <details>
-          <summary>{de ? 'Quellen zum Guide' : 'How this guide was checked'}</summary><p>
-            {
-              de
-                ? `Die Spielregeln wurden mit dem Quellcode von Quick Dungeon Crawler v${article.data.gameVersion} abgeglichen.`
-                : `Game rules were checked against Quick Dungeon Crawler v${article.data.gameVersion}. Tips are recommendations; the best choice depends on your run.`
-            }
-          </p><ul>
+          <summary>{t.sources}</summary>
+          <p>{t.sourceNote.replace('{version}', article.data.gameVersion)}</p>
+          <ul>
             {
               article.data.sources.map((source) => (
                 <li>
