@@ -1,0 +1,9 @@
+---
+import Page from '../../components/HomePage.astro'
+import { additionalLanguages } from '../../lib/languages'
+
+export function getStaticPaths() {
+  return additionalLanguages.map(lang => ({ params: { locale: lang.toLowerCase() } }))
+}
+---
+<Page />

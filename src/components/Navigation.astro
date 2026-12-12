@@ -1,5 +1,5 @@
 ---
-import { pageLanguage, translatedPaths } from '../lib/languages'
+import { languages, names, pageLanguage, translatedPaths } from '../lib/languages'
 import ResponsiveToggle from './ResponsiveToggle.astro'
 import Logo from './Logo.astro'
 
@@ -9,7 +9,11 @@ import Logo from './Logo.astro'
  * @description A component that displays the navigation menu for the website
  */
 const lang = pageLanguage(Astro.url)
-const alternate = lang === 'de' ? 'en' : 'de'
+const [menu, language] = {
+  en: ['Main navigation', 'Language'], de: ['Hauptnavigation', 'Sprache'], es: ['Navegación principal', 'Idioma'],
+  fr: ['Navigation principale', 'Langue'], pl: ['Nawigacja główna', 'Język'], 'pt-BR': ['Navegação principal', 'Idioma'],
+  ru: ['Главное меню', 'Язык'],
+}[lang]
 const paths = translatedPaths(Astro.url)
 ---
 
@@ -17,17 +21,26 @@ const paths = translatedPaths(Astro.url)
   <div class="container">
     <Logo />
     <div class="wrapper">
-      <nav class="desktop-menu" aria-label={lang === 'de' ? 'Hauptnavigation' : 'Main navigation desktop'}>
+      <nav class="desktop-menu" aria-label={menu}>
         <ul class="menu">
           <slot />
         </ul>
       </nav>
-      {paths && <a class="language-link" href={paths[alternate]} lang={alternate} hreflang={alternate} data-astro-reload>
-        {alternate === 'de' ? 'Deutsch' : 'English'}
-      </a>}
+      {paths && (
+        <details class="language-picker">
+          <summary aria-label={`${language}: ${names[lang]}`}>🌐 {lang.toUpperCase()}</summary>
+          <div>
+            {languages.map(code => (
+              <a href={paths[code]} lang={code} hreflang={code} aria-current={code === lang ? 'page' : undefined} data-astro-reload>
+                {names[code]}
+              </a>
+            ))}
+          </div>
+        </details>
+      )}
       <ResponsiveToggle />
     </div>
-    <nav class="mobile-menu" aria-label={lang === 'de' ? 'Mobile Hauptnavigation' : 'Main navigation mobile'}>
+    <nav class="mobile-menu" aria-label={menu}>
       <ul class="menu">
         <slot />
       </ul>
@@ -41,6 +54,20 @@ const paths = translatedPaths(Astro.url)
     const mainNav = document.querySelector('#main-navigation') as HTMLElement | null
     if (!mainNav) return
 
+    const picker = mainNav.querySelector('details.language-picker') as HTMLDetailsElement | null
+    picker?.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        picker.open = false
+        picker.querySelector('summary')?.focus()
+      }
+    })
+    if (picker) {
+      const outside = (event: Event) => {
+        if (!picker.contains(event.target as Node)) picker.open = false
+      }
+      document.addEventListener('click', outside)
+      document.addEventListener('astro:before-swap', () => document.removeEventListener('click', outside), { once: true })
+    }
     const mainMenu = mainNav.querySelector('ul') as HTMLUListElement | null
     const dropdownMenus = [...document.querySelectorAll('.has-dropdown button')] as HTMLButtonElement[]
 
@@ -59,7 +86,7 @@ const paths = translatedPaths(Astro.url)
           const isInternal = itemUrl.origin === window.location.origin
           const isCurrent =
             isInternal &&
-            (itemPathname === '/' || itemPathname === '/de'
+            (itemPathname === '/' || itemPathname === '/' + document.documentElement.lang.toLowerCase()
               ? currentPathname === itemPathname
               : currentPathname === itemPathname || currentPathname.startsWith(`${itemPathname}/`))
 
@@ -307,8 +334,25 @@ const paths = translatedPaths(Astro.url)
       }
     }
 
-    .language-link {
-      display: inline-flex;
+    .language-picker {
+      position: relative;
+      font-size: 0.9rem;
+      summary { cursor: pointer; white-space: nowrap; padding-block: 0.65rem; }
+      > div {
+        position: absolute;
+        inset-inline-end: 0;
+        z-index: 120;
+        width: max-content;
+        padding: 0.5rem 1rem;
+        border: 1px solid var(--border-color-subtle);
+        border-radius: var(--radius-l);
+        background: var(--background-color);
+        box-shadow: var(--elevation-4);
+      }
+      a[aria-current] { font-weight: bold; color: var(--link-color); }
+    }
+    .language-picker a {
+      display: flex;
       align-items: center;
       min-block-size: 2.75rem;
       font-size: 0.9rem;

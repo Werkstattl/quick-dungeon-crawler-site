@@ -59,9 +59,16 @@ class WikiSearch extends HTMLElement {
     if (!query) return
     const status = this.querySelector('[role="status"]')
     const list = this.querySelector('ol')
-    const lang = document.documentElement.lang === 'de' ? 'de' : 'en'
+    const lang = document.documentElement.lang
+    const labels = {
+      es: ['Buscando…', 'Leer guía', 'Resultados', 'No hay resultados.', 'Búsqueda no disponible.'],
+      fr: ['Recherche…', 'Lire le guide', 'Résultats', 'Aucun résultat.', 'Recherche indisponible.'],
+      pl: ['Wyszukiwanie…', 'Czytaj poradnik', 'Wyniki', 'Brak wyników.', 'Wyszukiwarka jest niedostępna.'],
+      'pt-BR': ['Buscando…', 'Ler guia', 'Resultados', 'Nenhum resultado.', 'Busca indisponível.'],
+      ru: ['Идёт поиск…', 'Читать руководство', 'Результаты', 'Ничего не найдено.', 'Поиск недоступен.'],
+    }[lang]
     const de = lang === 'de'
-    status.textContent = de ? 'Wiki wird durchsucht …' : 'Searching the guides…'
+    status.textContent = labels?.[0] ?? (de ? 'Wiki wird durchsucht …' : 'Searching the guides…')
     this.setAttribute('aria-busy', 'true')
     try {
       // Pagefind is generated after Astro builds the site and loaded on demand.
@@ -75,11 +82,11 @@ class WikiSearch extends HTMLElement {
       if (request !== this.request || !this.isConnected) return
       for (const result of results) {
         const url = new URL(result.url, window.location.origin)
-        if (url.origin !== window.location.origin || !url.pathname.startsWith(de ? '/de/wiki/' : '/wiki/')) continue
+        if (url.origin !== window.location.origin || !url.pathname.startsWith(lang === 'en' ? '/wiki/' : `/${lang.toLowerCase()}/wiki/`)) continue
         const item = document.createElement('li')
         const link = document.createElement('a')
         link.href = url.href
-        link.textContent = result.meta.title || (de ? 'Weiterlesen' : 'Read guide')
+        link.textContent = result.meta.title || labels?.[1] || (de ? 'Weiterlesen' : 'Read guide')
         const excerpt = document.createElement('p')
         // Treat excerpts as text; never insert search content as executable HTML.
         excerpt.textContent = new DOMParser().parseFromString(result.excerpt, 'text/html').body.textContent
@@ -88,7 +95,9 @@ class WikiSearch extends HTMLElement {
       }
       list.hidden = list.children.length === 0
       const count = response.results.length
-      if (de) {
+      if (labels) {
+        status.textContent = count ? `${labels[2]}: ${count}` : labels[3]
+      } else if (de) {
         status.textContent = count
           ? `${count} ${count === 1 ? 'Seite gefunden' : 'Seiten gefunden'}.`
           : 'Keine Treffer. Versuche einen kürzeren Begriff wie „Gold“ oder „Fluch“.'
@@ -99,7 +108,7 @@ class WikiSearch extends HTMLElement {
       }
     } catch {
       if (request !== this.request || !this.isConnected) return
-      status.textContent = de ? 'Die Suche ist gerade nicht verfügbar. Nutze die Links zum Guide und zu den FAQ.' : 'Search is temporarily unavailable. Please browse the guides or FAQs, or try again.'
+      status.textContent = labels?.[4] ?? (de ? 'Die Suche ist gerade nicht verfügbar. Nutze die Links zum Guide und zu den FAQ.' : 'Search is temporarily unavailable. Please browse the guides or FAQs, or try again.')
     } finally {
       if (request === this.request) this.removeAttribute('aria-busy')
     }

@@ -1,4 +1,5 @@
 ---
+import { shell } from '../translations/shell'
 import { pageLanguage } from '../lib/languages'
 import { appStoreUrl, googlePlayUrl } from '../lib/stores'
 
@@ -8,29 +9,30 @@ interface Props {
   googlePlayText?: string
 }
 
-const de = pageLanguage(Astro.url) === 'de'
+const lang = pageLanguage(Astro.url)
+const t = shell[lang]
 const {
   class: className,
   googlePlayLink = googlePlayUrl,
-  googlePlayText = de ? 'Bei Google Play laden – für Android' : 'Get it on Google Play for Android',
+  googlePlayText = t.googleLabel,
 }: Props = Astro.props
 ---
 
 <div class:list={['flex flex-wrap items-center gap-3', className]}>
   {
-    de ? (
+    lang !== 'en' ? (
       <>
         <a class="store-link" href={googlePlayLink} aria-label={googlePlayText} target="_blank" rel="noopener noreferrer">
-          Bei Google Play laden
+          {t.google}
         </a>
         <a
           class="store-link"
           href={appStoreUrl}
-          aria-label="Im App Store laden – für iPhone, iPad und Mac mit Apple Chip"
+          aria-label={t.appleLabel}
           target="_blank"
           rel="noopener noreferrer"
         >
-          Im App Store laden
+          {t.apple}
         </a>
       </>
     ) : (
@@ -41,7 +43,7 @@ const {
         <a href={appStoreUrl} target="_blank" rel="noopener noreferrer">
           <img
             src="/app-store-badge.svg"
-            alt="Download on the App Store for iPhone, iPad and Mac with Apple silicon"
+            alt={t.appleLabel}
             width="120"
             height="40"
             class="h-11 w-auto"
