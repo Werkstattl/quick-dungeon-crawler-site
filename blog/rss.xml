@@ -4,7 +4,15 @@
     <title><![CDATA[Quick Dungeon Crawler Blog]]></title>
     <link>https://quickdungeoncrawler.com/blog</link>
     <description><![CDATA[Official updates and patch notes for Quick Dungeon Crawler.]]></description>
-    <lastBuildDate>Sat, 12 Dec 2026 06:42:33 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 06:18:20 GMT</lastBuildDate>
+    <item>
+      <title><![CDATA[Update 4.5.2: Compare Gear at the Same Refinement Level]]></title>
+      <link>https://quickdungeoncrawler.com/blog/update-4-5-2</link>
+      <guid>https://quickdungeoncrawler.com/blog/update-4-5-2</guid>
+      <description><![CDATA[Preview a new item's stats at your equipped item's refinement level, see the total upgrade cost, and check Forge prices before you spend.]]></description>
+      <author><![CDATA[7underlines]]></author>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
     <item>
       <title><![CDATA[Update 4.5.1: Refine to +5 Without Forge Tokens]]></title>
       <link>https://quickdungeoncrawler.com/blog/update-4-5-1</link>
