@@ -7,9 +7,9 @@ order: 5
 question: How do I refine items?
 answer: 'Open the Forge with the anvil icon, choose an item under Refine and confirm with Refine Equipment. Up to and including +5, you only need gold and Refine Stones. If your Forge is locked, each upgrade from +6 onward also costs one Forge Token. Only level 100 equipment can go beyond +10, which requires Guardian Cores.'
 faqId: refining
-reviewed: '2026-12-12'
-gameVersion: '4.5.1'
-sourceRef: a0c2d79d7366c624ec7cde060bebc2c067c82ad9
+reviewed: '2026-12-19'
+gameVersion: '4.5.2'
+sourceRef: 765671a7711cfaa1c01a5cde9d596126a45c51a9
 sources:
   - assets/js/forge.js
   - assets/js/equipment.js
@@ -29,6 +29,8 @@ related:
 2. **Choose an item.** You can select eligible equipment from your inventory or equipped items, including a companion charm.
 3. **Compare the preview.** The panel shows the current item, its next refine level and the resources needed.
 4. **Select Refine Equipment.** The upgrade is applied and the displayed costs are spent. The item stays selected while it can still be refined, and the next-level preview updates automatically. Check the new costs before upgrading again.
+
+Comparing a drop with gear you already refined? Use [Preview stats in your inventory](/wiki/equipment/#preview-matching-refinement) for the total cost to catch up. The Forge shows the cost of the **next step** beside the action. If you need a Forge Token and have none, look for the hint about the blacksmith on Floor 13.
 
 ## What refining changes
 

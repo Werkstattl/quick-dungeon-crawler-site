@@ -7,9 +7,9 @@ order: 4
 question: What is the difference between item tiers?
 answer: "Tier is tied to the Curse level of regular dungeon drops and affects an item's potential stats. A higher tier gives more potential, but item level, rarity, rolled attributes and refining also matter. Compare the actual bonuses for your build before replacing an item just because its tier is higher."
 faqId: item-tiers
-reviewed: '2026-12-12'
-gameVersion: '4.5.1'
-sourceRef: a0c2d79d7366c624ec7cde060bebc2c067c82ad9
+reviewed: '2026-12-19'
+gameVersion: '4.5.2'
+sourceRef: 765671a7711cfaa1c01a5cde9d596126a45c51a9
 sources:
   - assets/js/equipment.js
   - assets/js/progression.js
@@ -61,12 +61,18 @@ For exact roll counts, stat limits and the improvements at tiers 11–15, read [
 1. **Check the slot.** Compare an item with the piece it would actually replace.
 2. **Compare useful attributes.** Consider what your character needs now: damage, survivability or utility.
 3. **Look at the complete trade-off.** A gain in one stat can come with losses in others.
-4. **Account for refining.** Your current item may already have a refine bonus that the new drop does not. The item details let you toggle **Include refinement** to compare base values.
+4. **Account for refining.** Your current item may already have a refine bonus that the new drop does not. Turn off **Include refinement** to compare base values.
 5. **Inspect roll quality when useful.** Enable **Show roll quality** in the item details to see where its average base roll falls within the possible range. This is not the chance of finding that item; see [how to read roll quality](/wiki/gear-rolls/#what-does-the-roll-quality-percentage-mean).
 
 For example, if you are dying quickly, replacing helpful health and defense bonuses with utility stats may make the run harder even when the replacement is a higher tier.
 
 Our recommendation: judge upgrades by what changes on your character, then use tier and rarity to understand the item's longer-term potential.
+
+## Preview matching refinement
+
+Is a new sword really weaker, or is your equipped sword already **+5**? Open the new sword in your inventory. **Cost to reach +5** adds up all the upgrades still needed, including Gold, Refine Stones and any required Forge Tokens or Guardian Cores.
+
+Turn on **Preview stats** to compare both swords at +5 without spending anything. Turn it off to return to the actual values. The preview only appears if the equipped item has a higher refinement level that the new item can reach. Companion charms do not use this preview.
 
 ## Merge, reroll or refine?
 
