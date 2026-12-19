@@ -44,9 +44,12 @@ Jeśli na urządzeniu jest zapisana wyprawa, na ekranie tytułowym zobaczysz opc
 
 Reset wyprawy wyłącza **tryb automatyczny**. Przed kolejnym startem sprawdź ustawienia, zwłaszcza automatyczną sprzedaż. **Automatyczny atak** to osobne ustawienie walki. [Jak skonfigurować tryb automatyczny?](/pl/wiki/faq/#auto-mode)
 
+Od wersji 4.5.3 na ekranie podsumowania możesz wybrać **Udostępnij wynik**. Opcja **Kopiuj tekst** pozwala udostępnić wynik bez obrazu. Imię postaci i zapis gry nie są udostępniane.
+
 ## Wskazówki na kolejne piętra
 
 - [Która ścieżka prowadzi do skrzyń, kapliczek lub następnej komnaty?](/pl/wiki/faq/#dungeon-paths)
+- [Gdzie znajdę Ołtarz krwi?](/pl/wiki/faq/#blood-altar)
 - [Kiedy warto wymienić przedmiot?](/pl/wiki/faq/#item-tiers)
 - [Na co wydawać złoto?](/pl/wiki/faq/#gold)
 - [Jak odblokować nowych towarzyszy?](/pl/wiki/faq/#companions)
