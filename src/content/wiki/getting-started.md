@@ -7,15 +7,16 @@ order: 1
 question: Should I start in Hardcore?
 answer: 'Normal mode is our recommendation for learning: you keep your inventory, equipped gear and gold after death. Hardcore is available from the start if you enjoy losing those resources when you die. Start in whichever mode matches the challenge you want, but back up your save before switching an existing character to Hardcore.'
 faqId: hardcore
-reviewed: '2026-11-15'
-gameVersion: '4.4.6'
-sourceRef: 9ed3255910e378801af99199ec8928ee89c738a4
+reviewed: '2026-12-19'
+gameVersion: '4.5.3'
+sourceRef: 0f84e0115767df58a01b6a4b6416b1f0bcf7c352
 sources:
   - assets/js/main.js
   - assets/js/combat.js
   - assets/js/player.js
   - assets/js/equipment.js
   - assets/js/automode.js
+  - assets/js/share-run.js
 related:
   - save-data
   - auto-mode
@@ -66,7 +67,7 @@ Open the game menu and choose **Export/Import Data**. Copy the exported data and
 
 A backup captures your player data at a point in time. Importing it replaces your current player data and resets the dungeon run; it does not resume the room you exported from. Make a fresh export before restoring an older backup.
 
-Version 4.4.6 also includes automatic local recovery. These backups stay on your device and do not replace a separate export. Read [Saves & device transfer](/wiki/save-data/) for automatic recovery, moving to another device and what to do if a save cannot be loaded.
+The game also keeps local backups for automatic recovery. These backups stay on your device and do not replace a separate export. Read [Saves & device transfer](/wiki/save-data/) for automatic recovery, moving to another device and what to do if a save cannot be loaded.
 
 ## Continue a run and use automation
 
@@ -74,8 +75,13 @@ When a saved run is available, the title screen shows **Continue run** with your
 
 Auto Mode switches off when a run resets. If you use it, check your settings and turn it back on when ready. **Auto Attack** is a separate combat setting. The [Auto Mode guide](/wiki/auto-mode/) explains both controls, stop conditions and auto-selling filters.
 
+## Share a run result (4.5.3)
+
+On the run summary, tap **Share run** to preview a results card. Use **Copy text** or, where supported, share the card through another app. The card includes your class, floor and kills, but not your character name or save data. To move your character, use **Export/Import Data** instead.
+
 ## What to learn next
 
+- To find the [Blood Altar](/wiki/blood-altar/) in 4.5.3, watch Room 1 on Floors 2–4.
 - If you are choosing between Balanced, Spoils, Sanctuary and Descent, read [Dungeon paths explained](/wiki/dungeon-paths/).
 - If you are unsure whether to equip a drop, read [Equipment explained](/wiki/equipment/).
 - If your gold is piling up, read [What to do with gold](/wiki/gold/).

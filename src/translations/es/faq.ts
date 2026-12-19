@@ -9,6 +9,11 @@ export const faq: Record<string, { question: string; answer: string }> = {
     answer:
       '«Equilibrada» ofrece la combinación habitual de encuentros. En «Botín» encontrarás más cofres del tesoro y menos enemigos. En «Santuario» encontrarás más santuarios y aún menos enemigos. En «Descenso» tendrás más probabilidades de encontrar pronto la puerta de la siguiente sala.',
   },
+  'blood-altar': {
+    question: '¿Dónde encuentro el Altar de sangre?',
+    answer:
+      'Desde la versión 4.5.3, el primer Altar de sangre de cada partida nueva aparece en el piso 2, 3 o 4. Desactiva el Modo automático antes de elegir el camino y mira el registro en la sala 1. Ignorar puertas no te da más oportunidades.',
+  },
   towns: {
     question: '¿Dónde están Emberbrook e Ironhaven?',
     answer:

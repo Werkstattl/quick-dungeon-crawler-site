@@ -9,6 +9,11 @@ export const germanFaq: Record<string, { question: string; answer: string }> = {
     answer:
       '„Ausgewogen“ bietet die übliche Mischung. Auf dem Pfad „Beute“ findest du mehr Schatztruhen und triffst auf weniger Gegner. „Zuflucht“ bringt mehr Schreine und noch weniger Gegner. Bei „Abstieg“ steigt die Chance, schnell die Tür zum nächsten Raum zu finden.',
   },
+  'blood-altar': {
+    question: 'Wo finde ich den Blutaltar?',
+    answer:
+      'Ab Version 4.5.3 erscheint der erste Blutaltar in einem neuen Lauf auf Etage 2, 3 oder 4. Schalte den Auto-Modus vor der Pfadwahl aus und achte in Raum 1 auf das Protokoll. Türen zu ignorieren bringt keine zusätzliche Chance.',
+  },
   towns: {
     question: 'Wo finde ich Emberbrook und Ironhaven?',
     answer:
