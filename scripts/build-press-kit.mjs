@@ -108,13 +108,14 @@ try {
   await renderPdf(bundledHtml, path.join(outDir, pdfName), path.join(work, 'profile'))
   console.log(`✓ public/press/${pdfName}`)
 
-  const staged = path.join(work, kitFolder)
-  mkdirSync(staged)
+  const staged = path.join(outDir, kitFolder)
+  mkdirSync(staged, { recursive: true })
   copyFileSync(path.join(outDir, pdfName), path.join(staged, pdfName))
   for (const [from, to] of kitFiles) copyFileSync(path.join(root, from), path.join(staged, to))
 
   rmSync(path.join(outDir, zipName), { force: true })
-  execFileSync('zip', ['-rq', path.join(outDir, zipName), kitFolder], { cwd: work })
+  const entries = [pdfName, ...kitFiles.map(([, to]) => to)].map(name => `${kitFolder}/${name}`)
+  execFileSync('zip', ['-q', path.join(outDir, zipName), ...entries], { cwd: outDir })
   console.log(`✓ public/press/${zipName}`)
 } finally {
   rmSync(work, { recursive: true, force: true })
