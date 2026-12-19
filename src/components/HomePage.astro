@@ -18,7 +18,8 @@ import { pages, pageLanguage } from '../lib/languages'
 const lang = pageLanguage(Astro.url)
 const t = home[lang]
 const { pageTitle, pageDescription } = t
-const trailerUrl = 'https://www.youtube.com/watch?v=CDArsS_qMyc'
+const trailerId = '6sef0mzfygA'
+const trailerUrl = `https://www.youtube.com/watch?v=${trailerId}`
 const siteUrl = Astro.site ?? new URL(Astro.url.origin)
 
 const formatDate = new Intl.DateTimeFormat(t.dateLocale, { dateStyle: 'long', timeZone: 'UTC' })
@@ -111,9 +112,9 @@ const gameData = {
     name: t.trailerName,
     description: t.trailerDescription,
     thumbnailUrl: new URL(trailerThumbnail.src, siteUrl).href,
-    uploadDate: '2026-08-01T08:44:47Z',
+    uploadDate: '2026-12-19T01:41:57Z',
     url: trailerUrl,
-    embedUrl: 'https://www.youtube.com/embed/CDArsS_qMyc',
+    embedUrl: `https://www.youtube.com/embed/${trailerId}`,
   },
 }
 const structuredData = {
