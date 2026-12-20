@@ -44,9 +44,12 @@ Si tienes una partida guardada en el dispositivo, la pantalla de título mostrar
 
 Al reiniciar una partida, se desactiva el **Modo automático**. Antes de empezar de nuevo, revisa los ajustes, sobre todo los de venta automática. **Ataque automático** es un ajuste de combate independiente. [Cómo configurar el modo automático.](/es/wiki/faq/#auto-mode)
 
+Desde la versión 4.5.4, toca **Compartir partida** en el resumen. Con **Copiar texto** puedes compartir el resultado sin imagen. No se incluyen tu nombre ni los datos de guardado.
+
 ## Consejos para los próximos pisos
 
 - [¿Qué camino lleva a los cofres del tesoro, a los santuarios o a la siguiente sala?](/es/wiki/faq/#dungeon-paths)
+- [¿Dónde encuentro el Altar de sangre?](/es/wiki/faq/#blood-altar)
 - [¿Cuándo merece la pena cambiar un objeto por otro?](/es/wiki/faq/#item-tiers)
 - [¿Para qué necesito oro?](/es/wiki/faq/#gold)
 - [¿Cómo desbloqueo nuevos compañeros?](/es/wiki/faq/#companions)

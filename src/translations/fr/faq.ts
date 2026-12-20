@@ -9,6 +9,11 @@ export const faq: Record<string, { question: string; answer: string }> = {
     answer:
       '« Équilibré » offre la variété habituelle de rencontres. Avec « Butin », vous trouverez plus de coffres au trésor et croiserez moins d’ennemis. Avec « Sanctuaire », vous trouverez plus de sanctuaires et croiserez encore moins d’ennemis. Avec « Descente », vous aurez plus de chances de trouver rapidement la porte de la salle suivante.',
   },
+  'blood-altar': {
+    question: 'Où trouver l’Autel de sang ?',
+    answer:
+      'À partir de la version 4.5.4, le premier Autel de sang apparaît à l’étage 2, 3 ou 4 de chaque nouvelle partie. Désactivez le Mode auto avant de choisir votre chemin et surveillez le journal dans la première salle. Ignorer les portes ne donne pas de chance supplémentaire.',
+  },
   towns: {
     question: 'Où se trouvent Emberbrook et Ironhaven ?',
     answer:

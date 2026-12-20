@@ -9,6 +9,11 @@ export const faq: Record<string, { question: string; answer: string }> = {
     answer:
       '“Equilibrado” oferece a combinação habitual de eventos. Em “Espólios”, você encontra mais baús de tesouro e menos inimigos. Em “Santuário”, aparecem mais santuários e ainda menos inimigos. Em “Descida”, é mais provável que você encontre logo a porta para a próxima sala.',
   },
+  'blood-altar': {
+    question: 'Onde encontro o Altar de sangue?',
+    answer:
+      'A partir da versão 4.5.4, o primeiro Altar de sangue aparece no andar 2, 3 ou 4 de cada nova partida. Desative o Modo automático antes de escolher o caminho e confira o registro na sala 1. Ignorar portas não dá chances extras.',
+  },
   towns: {
     question: 'Onde ficam Emberbrook e Ironhaven?',
     answer:

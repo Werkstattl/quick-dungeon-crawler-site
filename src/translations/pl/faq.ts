@@ -9,6 +9,11 @@ export const faq: Record<string, { question: string; answer: string }> = {
     answer:
       'Na ścieżce „Równowaga” czeka cię typowa mieszanka wydarzeń. Na ścieżce „Łupy” znajdziesz więcej skrzyń ze skarbami i spotkasz mniej przeciwników. „Schronienie” to więcej kapliczek i jeszcze mniej przeciwników. „Zejście” zwiększa szansę na szybkie znalezienie drzwi do następnej komnaty.',
   },
+  'blood-altar': {
+    question: 'Gdzie znajdę Ołtarz krwi?',
+    answer:
+      'Od wersji 4.5.4 pierwszy Ołtarz krwi pojawia się na piętrze 2, 3 lub 4 każdej nowej rozgrywki. Wyłącz tryb automatyczny przed wyborem ścieżki i obserwuj dziennik w pierwszym pokoju. Ignorowanie drzwi nie zwiększa szans.',
+  },
   towns: {
     question: 'Gdzie znajdę Emberbrook i Ironhaven?',
     answer:

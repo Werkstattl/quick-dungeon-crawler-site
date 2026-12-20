@@ -7,9 +7,9 @@ order: 4
 question: How do I set up Auto Mode without selling equipment I want to keep?
 answer: 'Open Menu → Auto Mode, enable Show Auto Button when the feature is unlocked, choose your settings and press Apply. Use the Auto button to start or stop it. To keep all new equipment, set Auto-sell below rarity to Off and Auto-sell below level to 0: either filter can independently sell a drop. Auto Attack is a separate combat setting.'
 faqId: auto-mode
-reviewed: '2026-11-15'
-gameVersion: '4.4.6'
-sourceRef: 9ed3255910e378801af99199ec8928ee89c738a4
+reviewed: '2026-12-20'
+gameVersion: '4.5.4'
+sourceRef: 79208222e69dfb175f2aa536d36548559db070ca
 sources:
   - assets/js/automode.js
   - assets/js/main.js
@@ -19,6 +19,7 @@ sources:
   - assets/js/dungeon.js
   - assets/js/companion.js
 related:
+  - blood-altar
   - getting-started
   - dungeon-paths
   - equipment
@@ -55,7 +56,13 @@ The **Special Ability** setting requires active Auto Mode. It uses a ready abili
 | Dungeon Monarch | Separately controls entry into the Monarch's chamber. Turning off Boss Doors does not turn this off. |
 | Doors to Ignore per Room | Delays taking doors according to the room's door-ignore counter. Use 0 if you do not want this extra delay. |
 
-Disabling **Engage** leaves those event decisions for you. Other features, such as Auto Attack or automatic special abilities, have their own conditions.
+Disabling **Engage** leaves the decisions above to you. Other features, such as Auto Attack or automatic special abilities, have their own conditions.
+
+### Blood Altar (4.5.4)
+
+The [Blood Altar](/wiki/blood-altar/) has its own setting, separate from **Heal** and **Engage**. Auto Mode defaults to **Ignore**. To trade Max HP for ATK until the next floor, pick an offer and press **Apply**. If the offer would exceed the floor bonus limit, you keep your HP and get no bonus.
+
+**Turn off Auto Mode to choose manually.** Switching it on while an altar is open immediately applies your saved choice.
 
 ## Stop conditions and level-up choices
 
