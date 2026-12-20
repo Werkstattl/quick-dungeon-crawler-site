@@ -5,11 +5,11 @@ description: Find the Blood Altar, compare both Max HP offers and choose what Au
 category: start-here
 order: 16
 question: Where can I find the Blood Altar?
-answer: 'In a new run on v4.5.3, the first Blood Altar appears on Floor 2, 3 or 4. Turn off Auto Mode before choosing a path and watch the dungeon log in Room 1. Ignoring doors does not give you another chance.'
+answer: 'In a new run on v4.5.4, the first Blood Altar appears on Floor 2, 3 or 4. Turn off Auto Mode before choosing a path and watch the dungeon log in Room 1. Ignoring doors does not give you another chance.'
 faqId: blood-altar
-reviewed: '2026-12-19'
-gameVersion: '4.5.3'
-sourceRef: 0f84e0115767df58a01b6a4b6416b1f0bcf7c352
+reviewed: '2026-12-20'
+gameVersion: '4.5.4'
+sourceRef: 79208222e69dfb175f2aa536d36548559db070ca
 sources:
   - assets/js/dungeon.js
   - assets/js/main.js
@@ -23,7 +23,7 @@ related:
 
 ## Why haven't I seen it?
 
-**Check your version first.** The Blood Altar is new in **4.5.3**. It does not appear in 4.5.2, no matter how many rooms you explore.
+**Check your version first.** The Blood Altar is new in **4.5.4**. It does not appear in 4.5.2, no matter how many rooms you explore.
 
 Choose any [dungeon path](/wiki/dungeon-paths/) and keep exploring. If the altar appears, it is the **first event after the path choice**. Sanctuary gives you more chances to find healing shrines, not Blood Altars. If another event comes first, move on to the next floor.
 

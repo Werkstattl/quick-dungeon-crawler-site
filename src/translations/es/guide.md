@@ -44,7 +44,7 @@ Si tienes una partida guardada en el dispositivo, la pantalla de título mostrar
 
 Al reiniciar una partida, se desactiva el **Modo automático**. Antes de empezar de nuevo, revisa los ajustes, sobre todo los de venta automática. **Ataque automático** es un ajuste de combate independiente. [Cómo configurar el modo automático.](/es/wiki/faq/#auto-mode)
 
-Desde la versión 4.5.3, toca **Compartir partida** en el resumen. Con **Copiar texto** puedes compartir el resultado sin imagen. No se incluyen tu nombre ni los datos de guardado.
+Desde la versión 4.5.4, toca **Compartir partida** en el resumen. Con **Copiar texto** puedes compartir el resultado sin imagen. No se incluyen tu nombre ni los datos de guardado.
 
 ## Consejos para los próximos pisos
 

@@ -44,7 +44,7 @@ Si une partie est enregistrée sur votre appareil, l’écran titre affiche **Co
 
 La réinitialisation d’une partie désactive le **Mode auto**. Vérifiez vos réglages avant de recommencer, en particulier ceux de la vente automatique. **Attaque auto** est un réglage de combat distinct. [Découvrez comment configurer le mode auto.](/fr/wiki/faq/#auto-mode)
 
-À partir de la version 4.5.3, touchez **Partager la partie** sur l’écran de résultats. **Copier le texte** vous permet de partager votre résultat sans image. Ni votre nom ni votre sauvegarde ne sont inclus.
+À partir de la version 4.5.4, touchez **Partager la partie** sur l’écran de résultats. **Copier le texte** vous permet de partager votre résultat sans image. Ni votre nom ni votre sauvegarde ne sont inclus.
 
 ## Conseils pour les prochains étages
 

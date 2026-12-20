@@ -12,7 +12,7 @@ export const germanFaq: Record<string, { question: string; answer: string }> = {
   'blood-altar': {
     question: 'Wo finde ich den Blutaltar?',
     answer:
-      'Ab Version 4.5.3 erscheint der erste Blutaltar in einem neuen Lauf auf Etage 2, 3 oder 4. Schalte den Auto-Modus vor der Pfadwahl aus und achte in Raum 1 auf das Protokoll. Türen zu ignorieren bringt keine zusätzliche Chance.',
+      'Ab Version 4.5.4 erscheint der erste Blutaltar in einem neuen Lauf auf Etage 2, 3 oder 4. Schalte den Auto-Modus vor der Pfadwahl aus und achte in Raum 1 auf das Protokoll. Türen zu ignorieren bringt keine zusätzliche Chance.',
   },
   towns: {
     question: 'Wo finde ich Emberbrook und Ironhaven?',

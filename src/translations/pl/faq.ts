@@ -12,7 +12,7 @@ export const faq: Record<string, { question: string; answer: string }> = {
   'blood-altar': {
     question: 'Gdzie znajdę Ołtarz krwi?',
     answer:
-      'Od wersji 4.5.3 pierwszy Ołtarz krwi pojawia się na piętrze 2, 3 lub 4 każdej nowej rozgrywki. Wyłącz tryb automatyczny przed wyborem ścieżki i obserwuj dziennik w pierwszym pokoju. Ignorowanie drzwi nie zwiększa szans.',
+      'Od wersji 4.5.4 pierwszy Ołtarz krwi pojawia się na piętrze 2, 3 lub 4 każdej nowej rozgrywki. Wyłącz tryb automatyczny przed wyborem ścieżki i obserwuj dziennik w pierwszym pokoju. Ignorowanie drzwi nie zwiększa szans.',
   },
   towns: {
     question: 'Gdzie znajdę Emberbrook i Ironhaven?',

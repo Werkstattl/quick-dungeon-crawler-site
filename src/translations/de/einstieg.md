@@ -44,7 +44,7 @@ Wenn ein Lauf auf deinem Gerät gespeichert ist, zeigt der Titelbildschirm **Lau
 
 Beim Zurücksetzen eines Laufs schaltet sich der **Auto-Modus** aus. Prüfe vor dem nächsten Start deine Einstellungen, insbesondere den automatischen Verkauf. **Automatischer Angriff** ist eine eigene Kampfeinstellung. [So stellst du den Auto-Modus ein.](/de/wiki/faq/#auto-mode)
 
-Ab Version 4.5.3 kannst du in der Zusammenfassung auf **Lauf teilen** tippen. Mit **Text kopieren** teilst du dein Ergebnis ohne Bild. Dein Name und dein Spielstand bleiben privat.
+Ab Version 4.5.4 kannst du in der Zusammenfassung auf **Lauf teilen** tippen. Mit **Text kopieren** teilst du dein Ergebnis ohne Bild. Dein Name und dein Spielstand bleiben privat.
 
 ## Tipps für die nächsten Etagen
 

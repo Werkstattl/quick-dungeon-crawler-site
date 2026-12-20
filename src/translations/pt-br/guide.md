@@ -44,7 +44,7 @@ Se houver uma partida salva no dispositivo, a tela inicial mostrará **Continuar
 
 Ao reiniciar uma partida, o **Modo automático** é desativado. Confira as configurações antes de começar de novo, principalmente as de venda automática. **Ataque automático** é uma configuração de combate à parte. [Veja como configurar o modo automático.](/pt-br/wiki/faq/#auto-mode)
 
-A partir da versão 4.5.3, toque em **Compartilhar partida** no resumo. Use **Copiar texto** para compartilhar o resultado sem imagem. Seu nome e os dados salvos não são incluídos.
+A partir da versão 4.5.4, toque em **Compartilhar partida** no resumo. Use **Copiar texto** para compartilhar o resultado sem imagem. Seu nome e os dados salvos não são incluídos.
 
 ## Dicas para os próximos andares
 

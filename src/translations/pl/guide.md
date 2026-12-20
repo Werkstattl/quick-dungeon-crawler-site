@@ -44,7 +44,7 @@ Jeśli na urządzeniu jest zapisana wyprawa, na ekranie tytułowym zobaczysz opc
 
 Reset wyprawy wyłącza **tryb automatyczny**. Przed kolejnym startem sprawdź ustawienia, zwłaszcza automatyczną sprzedaż. **Automatyczny atak** to osobne ustawienie walki. [Jak skonfigurować tryb automatyczny?](/pl/wiki/faq/#auto-mode)
 
-Od wersji 4.5.3 na ekranie podsumowania możesz wybrać **Udostępnij wynik**. Opcja **Kopiuj tekst** pozwala udostępnić wynik bez obrazu. Imię postaci i zapis gry nie są udostępniane.
+Od wersji 4.5.4 na ekranie podsumowania możesz wybrać **Udostępnij wynik**. Opcja **Kopiuj tekst** pozwala udostępnić wynik bez obrazu. Imię postaci i zapis gry nie są udostępniane.
 
 ## Wskazówki na kolejne piętra
 

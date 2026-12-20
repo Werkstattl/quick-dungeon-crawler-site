@@ -7,9 +7,9 @@ order: 1
 question: Should I start in Hardcore?
 answer: 'Normal mode is our recommendation for learning: you keep your inventory, equipped gear and gold after death. Hardcore is available from the start if you enjoy losing those resources when you die. Start in whichever mode matches the challenge you want, but back up your save before switching an existing character to Hardcore.'
 faqId: hardcore
-reviewed: '2026-12-19'
-gameVersion: '4.5.3'
-sourceRef: 0f84e0115767df58a01b6a4b6416b1f0bcf7c352
+reviewed: '2026-12-20'
+gameVersion: '4.5.4'
+sourceRef: 79208222e69dfb175f2aa536d36548559db070ca
 sources:
   - assets/js/main.js
   - assets/js/combat.js
@@ -75,13 +75,13 @@ When a saved run is available, the title screen shows **Continue run** with your
 
 Auto Mode switches off when a run resets. If you use it, check your settings and turn it back on when ready. **Auto Attack** is a separate combat setting. The [Auto Mode guide](/wiki/auto-mode/) explains both controls, stop conditions and auto-selling filters.
 
-## Share a run result (4.5.3)
+## Share a run result (4.5.4)
 
 On the run summary, tap **Share run** to preview a results card. Use **Copy text** or, where supported, share the card through another app. The card includes your class, floor and kills, but not your character name or save data. To move your character, use **Export/Import Data** instead.
 
 ## What to learn next
 
-- To find the [Blood Altar](/wiki/blood-altar/) in 4.5.3, watch Room 1 on Floors 2–4.
+- To find the [Blood Altar](/wiki/blood-altar/) in 4.5.4, watch Room 1 on Floors 2–4.
 - If you are choosing between Balanced, Spoils, Sanctuary and Descent, read [Dungeon paths explained](/wiki/dungeon-paths/).
 - If you are unsure whether to equip a drop, read [Equipment explained](/wiki/equipment/).
 - If your gold is piling up, read [What to do with gold](/wiki/gold/).
