@@ -55,5 +55,6 @@ La réinitialisation d’une partie désactive le **Mode auto**. Vérifiez vos r
 - [Comment débloquer de nouveaux compagnons ?](/fr/wiki/faq/#companions)
 - [Quelles stats augmentent quand je monte de niveau ?](/fr/wiki/faq/#level-up-stats)
 - [Pourquoi mon attaque inflige-t-elle moins de dégâts que prévu ?](/fr/wiki/faq/#damage-defense)
+- [Comment écouter ma musique ou un podcast en jouant ?](/fr/wiki/faq/#audio-settings)
 
 Dans le jeu, touchez le point d’interrogation à côté de **Stats** pour consulter la description de chaque statistique du personnage.

@@ -24,6 +24,11 @@ export const faq: Record<string, { question: string; answer: string }> = {
     answer:
       'No menu, abra “Exportar/Importar dados”. Copie todo o conteúdo exportado e guarde-o fora do jogo. No dispositivo de destino, abra o mesmo menu, cole o conteúdo no campo de importação e confirme. A importação substitui os dados do jogador nesse dispositivo e reinicia a partida na masmorra. Não é possível combinar dois jogos salvos dessa forma. As cópias automáticas ficam no dispositivo de origem.',
   },
+  'audio-settings': {
+    question: 'Como ouvir minhas músicas ou podcasts enquanto jogo?',
+    answer:
+      'Abra Menu → Configurações, ajuste “Música” para 0% e toque em “Aplicar”. Para continuar ouvindo os efeitos, mantenha “Volume geral” e “Efeitos sonoros” acima de 0%. No Android, desligar a música do jogo pode evitar interrupções na reprodução em outros apps. Se o problema persistir, veja se há uma atualização do jogo.',
+  },
   'auto-mode': {
     question: 'Como evito que o modo automático venda meus equipamentos?',
     answer:

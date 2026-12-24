@@ -55,5 +55,6 @@ A partir da versão 4.5.4, toque em **Compartilhar partida** no resumo. Use **Co
 - [Como desbloqueio novos companheiros?](/pt-br/wiki/faq/#companions)
 - [Quais atributos aumentam quando subo de nível?](/pt-br/wiki/faq/#level-up-stats)
 - [Por que meu ataque causa menos dano do que eu esperava?](/pt-br/wiki/faq/#damage-defense)
+- [Como ouvir minhas músicas ou podcasts enquanto jogo?](/pt-br/wiki/faq/#audio-settings)
 
 No jogo, toque no ponto de interrogação ao lado de **Estatísticas** para consultar a descrição de cada atributo do personagem.

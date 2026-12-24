@@ -24,6 +24,11 @@ export const faq: Record<string, { question: string; answer: string }> = {
     answer:
       'Dans le menu, ouvrez « Exporter/Importer les données ». Copiez l’intégralité du texte exporté et conservez-le en dehors du jeu. Sur l’appareil de destination, ouvrez le même menu, collez le texte dans le champ d’importation et confirmez. L’importation remplace les données du joueur sur cet appareil et réinitialise le donjon en cours. Cette méthode ne permet pas de fusionner des sauvegardes. Les sauvegardes automatiques restent sur l’appareil d’origine.',
   },
+  'audio-settings': {
+    question: 'Comment écouter ma musique ou un podcast en jouant ?',
+    answer:
+      'Ouvrez Menu → Paramètres, réglez « Musique » sur 0 % et touchez « Appliquer ». Pour garder les effets sonores, laissez « Volume général » et « Effets sonores » au-dessus de 0 %. Sur Android, couper la musique du jeu peut éviter les interruptions de lecture dans les autres applications. Si elles persistent, vérifiez si une mise à jour du jeu est disponible.',
+  },
   'auto-mode': {
     question: 'Comment empêcher le mode auto de vendre mon équipement ?',
     answer:

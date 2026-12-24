@@ -89,5 +89,6 @@ On the run summary, tap **Share run** to preview a results card. Use **Copy text
 - If you want more starting companions, read [How to unlock companions](/wiki/companions/).
 - If a level-up gives less than you expected, read [Level-ups, base stats and stat caps](/wiki/stats/).
 - If your attacks seem too weak, read [How damage and defense work](/wiki/combat/).
+- To listen to your own music or podcasts while playing, see [Audio settings](/wiki/audio-settings/).
 
 You can also tap the question mark beside **Stats** in the game for short descriptions of the character attributes.
