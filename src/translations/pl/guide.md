@@ -55,5 +55,6 @@ Od wersji 4.5.4 na ekranie podsumowania możesz wybrać **Udostępnij wynik**. O
 - [Jak odblokować nowych towarzyszy?](/pl/wiki/faq/#companions)
 - [Które statystyki rosną przy awansie?](/pl/wiki/faq/#level-up-stats)
 - [Dlaczego zadaję mniej obrażeń niż oczekuję?](/pl/wiki/faq/#damage-defense)
+- [Jak słuchać własnej muzyki lub podcastów podczas gry?](/pl/wiki/faq/#audio-settings)
 
 Dotknij znaku zapytania obok **statystyk** w grze, aby poznać znaczenie każdej z nich.

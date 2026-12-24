@@ -24,6 +24,11 @@ export const germanFaq: Record<string, { question: string; answer: string }> = {
     answer:
       'Öffne im Menü „Daten exportieren/importieren“. Kopiere den vollständigen Export und bewahre ihn außerhalb des Spiels auf. Auf dem Zielgerät fügst du ihn im selben Menü in das Importfeld ein und bestätigst. Der Import ersetzt dort die Spielerdaten und setzt den laufenden Dungeon zurück. Spielstände lassen sich so nicht zusammenführen. Automatische Sicherungen bleiben auf dem ursprünglichen Gerät.',
   },
+  'audio-settings': {
+    question: 'Wie kann ich beim Spielen eigene Musik oder Podcasts hören?',
+    answer:
+      'Öffne Menü → Einstellungen, stelle „Musik“ auf 0 % und tippe auf „Anwenden“. Wenn du die Soundeffekte hören möchtest, lass „Gesamtlautstärke“ und „Soundeffekte“ über 0 %. Unter Android kann das Abschalten der Spielmusik helfen, wenn die Wiedergabe in einer anderen App pausiert. Falls das weiterhin passiert, prüfe, ob es ein Update für das Spiel gibt.',
+  },
   'auto-mode': {
     question: 'Wie verhindere ich, dass der Auto-Modus meine Ausrüstung verkauft?',
     answer:

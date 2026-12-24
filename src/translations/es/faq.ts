@@ -24,6 +24,11 @@ export const faq: Record<string, { question: string; answer: string }> = {
     answer:
       'Abre «Exportar/Importar datos» en el menú. Copia todo el texto de la exportación y guárdalo fuera del juego. En el dispositivo de destino, abre el mismo menú, pega el texto en el campo de importación y confirma. La importación sustituye los datos del jugador en ese dispositivo y reinicia la mazmorra en curso. No se pueden combinar partidas de esta forma. Las copias de seguridad automáticas se quedan en el dispositivo original.',
   },
+  'audio-settings': {
+    question: '¿Cómo puedo escuchar mi música o un pódcast mientras juego?',
+    answer:
+      'Abre Menú → Configuración, baja «Música» al 0 % y pulsa «Aplicar». Para seguir oyendo los efectos, deja «Volumen general» y «Efectos de sonido» por encima del 0 %. En Android, silenciar la música del juego puede evitar que se interrumpa la reproducción en otras aplicaciones. Si sigue ocurriendo, comprueba si hay actualizaciones del juego.',
+  },
   'auto-mode': {
     question: '¿Cómo evito que el modo automático venda mi equipo?',
     answer:

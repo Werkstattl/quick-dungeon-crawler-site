@@ -24,6 +24,11 @@ export const faq: Record<string, { question: string; answer: string }> = {
     answer:
       'W menu wybierz „Eksport/import danych”. Skopiuj całą zawartość pola eksportu i zachowaj ją poza grą. Na urządzeniu docelowym otwórz to samo menu, wklej skopiowane dane w pole importu i potwierdź. Import zastąpi dane gracza na tym urządzeniu i zresetuje bieżącą wyprawę do lochu. Nie można w ten sposób łączyć zapisów gry. Automatyczne kopie zapasowe pozostaną na pierwotnym urządzeniu.',
   },
+  'audio-settings': {
+    question: 'Jak słuchać własnej muzyki lub podcastów podczas gry?',
+    answer:
+      'Otwórz Menu → Ustawienia, ustaw suwak „Muzyka” na 0% i dotknij „Zastosuj”. Aby nadal słyszeć efekty dźwiękowe, zostaw suwaki „Głośność ogólna” i „Efekty dźwiękowe” powyżej 0%. Na Androidzie wyłączenie muzyki w grze może zapobiec przerwom w odtwarzaniu w innych aplikacjach. Jeśli problem nie ustąpi, sprawdź, czy jest dostępna aktualizacja gry.',
+  },
   'auto-mode': {
     question: 'Jak zapobiec sprzedaży sprzętu w trybie automatycznym?',
     answer:
