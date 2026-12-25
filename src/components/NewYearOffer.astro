@@ -1,0 +1,93 @@
+---
+import { Icon } from 'astro-icon/components'
+import { pageLanguage } from '../lib/languages'
+import { googlePlayUrl } from '../lib/stores'
+import { shell } from '../translations/shell'
+
+const lang = pageLanguage(Astro.url)
+const [title, until] = {
+  en: ["New Year's sale: 30% off Lifetime Membership", 'Ends'],
+  de: ['Neujahrsaktion: 30 % Rabatt auf die lebenslange Mitgliedschaft', 'Bis'],
+  es: ['Oferta de Año Nuevo: 30 % de descuento en la membresía de por vida', 'Hasta el'],
+  fr: ['Offre du Nouvel An : 30 % de réduction sur l’adhésion à vie', 'Jusqu’au'],
+  pl: ['Noworoczna promocja: dożywotnie członkostwo 30% taniej', 'Do'],
+  'pt-BR': ['Oferta de Ano Novo: 30% de desconto na associação vitalícia', 'Até'],
+  ru: ['Новогодняя скидка 30 % на пожизненное членство', 'До'],
+}[lang]
+---
+
+<a
+  id="new-year-offer"
+  href={googlePlayUrl}
+  target="_blank"
+  rel="noopener noreferrer"
+  data-start="2026-12-22T22:00:00Z"
+  data-pagefind-ignore
+  data-nosnippet
+  hidden
+>
+  <Icon name="lucide:tag" aria-hidden="true" size="1.25rem" />
+  <span>
+    <strong>{title}</strong>
+    <span class="block text-sm">
+      <span class="underline">Google Play</span> · {until} <time datetime="2027-01-06T22:00:00Z"></time>
+    </span>
+  </span>
+  <Icon class="hidden sm:block" name="lucide:external-link" aria-hidden="true" />
+  <span class="sr-only">{shell[lang].newTab}</span>
+</a>
+
+<script>
+  // GitHub Pages serves static HTML, so the offer must expire without a rebuild.
+  let timer: number | undefined
+  function updateOffer() {
+    window.clearTimeout(timer)
+    const offer = document.getElementById('new-year-offer')
+    const time = offer?.querySelector('time')
+    if (!offer || !time) return
+
+    const start = Date.parse(offer.dataset.start ?? '')
+    const end = Date.parse(time.dateTime)
+    const now = Date.now()
+    offer.hidden = !(start <= now && now < end)
+    if (!offer.hidden) {
+      time.textContent = new Intl.DateTimeFormat(document.documentElement.lang, {
+        month: 'short',
+        day: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit',
+        timeZoneName: 'short',
+      }).format(end)
+    }
+    const next = now < start ? start : end
+    if (next > now) timer = window.setTimeout(updateOffer, Math.min(next - now, 2_147_483_647))
+  }
+  document.addEventListener('astro:page-load', updateOffer)
+  document.addEventListener('visibilitychange', updateOffer)
+  window.addEventListener('pageshow', updateOffer)
+</script>
+
+<style>
+  #new-year-offer {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .6rem .85rem;
+    border: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+    border-radius: var(--radius-large);
+    background: color-mix(in srgb, var(--brand-secondary) 9%, transparent);
+    color: light-dark(#075c53, #96f2dc);
+    font-size: 1rem;
+    text-align: start;
+    text-decoration: none;
+    text-wrap: balance;
+  }
+
+  #new-year-offer:is(:hover, :focus-visible) {
+    background: color-mix(in srgb, var(--brand-secondary) 18%, transparent);
+  }
+
+  #new-year-offer svg {
+    flex: none;
+  }
+</style>
