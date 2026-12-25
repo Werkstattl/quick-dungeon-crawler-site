@@ -2,6 +2,7 @@
 import { home } from '../translations/home'
 import { pageLanguage } from '../lib/languages'
 import StoreBadges from './StoreBadges.astro'
+import NewYearOffer from './NewYearOffer.astro'
 import { webGameUrl } from '../lib/stores'
 
 /**
@@ -45,6 +46,7 @@ const {
         <div class="flex flex-col items-center gap-4 lg:items-start">
           <a class="button color-secondary" href={webGameUrl}>{t.browserPlay}</a>
           <StoreBadges class="justify-center lg:justify-start" />
+          <NewYearOffer />
         </div>
       </div>
       <video

@@ -55,3 +55,18 @@ for (const [route, label] of [['/', 'Buy the Windows edition on itch.io'], ['/de
     assert.equal(text(windows), label)
   })
 }
+
+for (const locale of ['', 'de/', 'es/', 'fr/', 'pl/', 'pt-br/', 'ru/']) {
+  test(`/${locale} keeps the limited Lifetime offer hidden until the browser checks the dates`, () => {
+    const page = parse(readFileSync(new URL(`../dist/${locale}index.html`, import.meta.url), 'utf8'))
+    const offer = [...walk(page)].find(n => attr(n, 'id') === 'new-year-offer')
+    assert.ok(offer, 'missing offer')
+    assert.equal(attr(offer, 'hidden'), '')
+    assert.equal(attr(offer, 'data-pagefind-ignore'), '')
+    assert.equal(attr(offer, 'href'), 'https://play.google.com/store/apps/details?id=com.thomaspeissl.quick_dungeon_crawler_od.twa')
+    assert.equal(attr(offer, 'data-start'), '2026-12-22T22:00:00Z')
+    assert.equal(attr([...walk(offer)].find(n => n.tagName === 'time'), 'datetime'), '2027-01-06T22:00:00Z')
+    assert.match(text(offer), /30\s*%/)
+    assert.match(text(offer), /Google Play/)
+  })
+}
