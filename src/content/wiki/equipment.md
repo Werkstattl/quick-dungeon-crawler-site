@@ -7,10 +7,12 @@ order: 4
 question: What is the difference between item tiers?
 answer: "Tier is tied to the Curse level of regular dungeon drops and affects an item's potential stats. A higher tier gives more potential, but item level, rarity, rolled attributes and refining also matter. Compare the actual bonuses for your build before replacing an item just because its tier is higher."
 faqId: item-tiers
-reviewed: '2026-12-19'
-gameVersion: '4.5.2'
-sourceRef: 765671a7711cfaa1c01a5cde9d596126a45c51a9
+reviewed: '2027-01-02'
+gameVersion: '4.6.1'
+sourceRef: fffe7044b5ba511cce17f453555cfe8d0abad09a
 sources:
+  - assets/js/combat.js
+  - assets/locales/en.json
   - assets/js/equipment.js
   - assets/js/progression.js
   - assets/js/forge.js
@@ -58,6 +60,8 @@ For exact roll counts, stat limits and the improvements at tiers 11–15, read [
 
 ## How to compare two items
 
+After a fight, **Auto-equipped** means the drop is already in use. **In inventory** means it is stored instead. **Keep** leaves it where it is. Check the label before selling, especially if the drop filled an empty slot.
+
 1. **Check the slot.** Compare an item with the piece it would actually replace.
 2. **Compare useful attributes.** Consider what your character needs now: damage, survivability or utility.
 3. **Look at the complete trade-off.** A gain in one stat can come with losses in others.
@@ -76,6 +80,7 @@ Turn on **Preview stats** to compare both swords at +5 without spending anything
 
 ## Merge, reroll or refine?
 
+- **[Imprint](/wiki/imprint/):** keep your equipped item and transfer a stronger special bonus from a matching inventory item. The inventory item is destroyed.
 - **Merge:** combine three compatible items of the same tier and rarity to create an item of the next rarity. The output keeps their tier. Companion charms cannot be merged.
 - **Reroll:** generate a new set of attributes on an existing item. Locking stats preserves those values and raises the costs.
 - **Refine:** strengthen the existing item's stats with gold and Refine Stones. You can reach **+5 without Forge Tokens**. If your Forge is locked, each upgrade to +6 or higher also costs one token. Only level 100 equipment can go beyond +10. These extra levels require Guardian Cores and add a smaller bonus.

@@ -5,15 +5,17 @@ description: Learn how Divine Blessing heals the Paladin, how maximum HP affects
 category: stats-mechanics
 order: 15
 question: How much does the Paladin's special ability heal?
-answer: 'Divine Blessing heals 80% of your maximum HP, rounded to the nearest whole number and capped at your missing health. It has a 10-second cooldown during combat. With Auto Mode and automatic special abilities enabled, the Paladin waits until HP is at or below 40% before using it, provided the ability and attack are ready.'
+answer: 'Divine Blessing starts at 80% of maximum HP with a 10-second cooldown. Each Class Mastery choice adds 10 percentage points of healing or cuts the cooldown by one second. Healing cannot exceed missing HP. Auto Mode with automatic specials waits for 40% HP or less and a ready ability and attack.'
 faqId: paladin-healing
-reviewed: '2026-11-02'
-gameVersion: '4.4.4'
-sourceRef: 8cd8c7c8018e2790832a2ebf5787bd980df00c0a
+reviewed: '2027-01-02'
+gameVersion: '4.6.1'
+sourceRef: fffe7044b5ba511cce17f453555cfe8d0abad09a
 sources:
   - assets/js/combat.js
+  - assets/js/player.js
   - assets/locales/en.json
 related:
+  - class-mastery
   - combat
   - stats
   - rogue
@@ -21,11 +23,11 @@ related:
 
 ## How Divine Blessing heals
 
-The Paladin's special ability, **Divine Blessing**, restores **80% of your maximum HP**, rounded to the nearest whole number. Healing cannot take you above maximum HP:
+The Paladin's special ability, **Divine Blessing**, starts at **80% of maximum HP**. At levels 10 and 30, [Class Mastery](/wiki/class-mastery/) lets you raise that to **90%**, then **100%**, if you choose healing both times.
 
-> **HP restored = min(round(maximum HP × 0.8), missing HP)**
+> **HP restored = min(round(maximum HP × healing percentage / 100), missing HP)**
 
-With **1,000 maximum HP**, the ability can restore up to **800 HP**:
+With **1,000 maximum HP** and no healing upgrades, the ability can restore up to **800 HP**:
 
 | HP before healing | HP restored | HP after healing |
 | ----------------- | ----------- | ---------------- |
@@ -37,11 +39,11 @@ The amount scales with your maximum HP, not your ATK or Vampirism. Divine Blessi
 
 ## Cooldown and automatic use
 
-Divine Blessing is used during combat and has a **10-second cooldown**. The cooldown resets when combat ends. Using it also starts your normal attack cooldown; if your attack is not ready when you press the ability, it queues until your attack is ready.
+Divine Blessing starts with a **10-second cooldown**. Choosing cooldown instead of healing once reduces it to **9 seconds**, twice to **8 seconds**. The cooldown resets when combat ends. Using it also starts your normal attack cooldown; if your attack is not ready when you press the ability, it queues until your attack is ready.
 
 With **Auto Mode** and **automatic special abilities** enabled, the Paladin uses Divine Blessing at **40% HP or lower**, once both the ability and attack are ready. The 40% threshold applies to automatic use; you can activate it manually at higher HP.
 
-**Tip:** Healing at 20% HP or lower uses the full 80% heal, but waiting that long can be risky if the next enemy hit could defeat you. Heal earlier when you need to survive.
+**Tip:** At 40% HP even the base heal fills your health bar. If you usually heal at that point, a shorter cooldown may help more than extra healing.
 
 ## Divine Blessing and Paladin's Heart
 

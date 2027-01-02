@@ -47,7 +47,7 @@ export const germanFaq: Record<string, { question: string; answer: string }> = {
   refining: {
     question: 'Wie veredle ich einen Gegenstand?',
     answer:
-      'Öffne die Schmiede über das Amboss-Symbol und wähle unter „Veredeln“ einen Gegenstand. Prüfe die Vorschau und bestätige mit „Ausrüstung veredeln“. Bis einschließlich +5 brauchst du nur Gold und Veredelungssteine. Bei gesperrter Schmiede brauchst du ab dem Schritt von +5 auf +6 zusätzlich einen Schmiede-Token pro Stufe. Unter Level 100 ist bei +10 Schluss. Ausrüstung auf Level 100 kannst du mit Wächterkernen weiter veredeln.',
+      'Tippe im Inventar neben „Menü“ auf „Die Schmiede“. Wähle unter „Veredeln“ einen Gegenstand und prüfe die Zielstufe, etwa „Auf +5 veredeln“. Bis +5 brauchst du Gold und Veredelungssteine, ab +6 bei gesperrter Schmiede zusätzlich einen Schmiede-Token pro Stufe. Über +10 kommst du nur mit Ausrüstung auf Level 100 und Wächterkernen.',
   },
   curse: {
     question: 'Was ist die höchste Fluchstufe und wie schalte ich sie frei?',
@@ -97,16 +97,36 @@ export const germanFaq: Record<string, { question: string; answer: string }> = {
   'paladin-healing': {
     question: 'Wie viel heilt „Göttlicher Segen“ beim Paladin?',
     answer:
-      '„Göttlicher Segen“ heilt 80 % deiner maximalen Gesundheit, auf ganze Punkte gerundet und höchstens so viel, wie dir gerade fehlt. Im Kampf beträgt die Abklingzeit 10 Sekunden. Wenn im Auto-Modus die automatische Spezialfähigkeit aktiviert ist, wartet der Paladin, bis seine Gesundheit auf 40 % oder weniger fällt und sowohl Angriff als auch Fähigkeit bereit sind.',
+      '„Göttlicher Segen“ heilt anfangs 80 % deiner maximalen Gesundheit bei 10 Sekunden Abklingzeit. Pro Klassenbonus wählst du 10 Prozentpunkte mehr Heilung oder eine Sekunde weniger Wartezeit. Du heilst höchstens bis zur vollen Gesundheit. Bei automatischer Nutzung wartet der Auto-Modus auf höchstens 40 % Gesundheit und einen bereiten Angriff sowie eine bereite Fähigkeit.',
   },
   'rogue-special-ability': {
     question: 'Wie verstärkt Blutung den „Blutschub“ des Schurken?',
     answer:
-      '„Blutschub“ trifft einmal mit dem 1,1-Fachen deines Angriffswerts. Jeder Blutungsstapel auf dem Gegner erhöht diesen Ausgangsschaden um 5 %. Mit „Offene Wunden“ sind bis zu 13 Stapel möglich. Damit erreicht der Treffer vor Verteidigung und weiteren Modifikatoren das 1,815-Fache deines Angriffs.',
+      'Mit jeder passiven Fähigkeit baut der Schurke bis zu 5 Blutungsstapel auf, mit „Offene Wunden“ bis zu 13. „Blutschub“ startet beim 1,1-Fachen deines Angriffs. Jeder vorhandene Stapel erhöht diesen Ausgangswert um 5 %. Am jeweiligen Limit ergibt das vor Verteidigung und weiteren Effekten das 1,375- oder 1,815-Fache deines Angriffs.',
   },
   'monster-modifiers': {
     question: 'Was unterscheidet „Defensiv“ von „Gepanzert“ bei Monstern?',
     answer:
       '„Defensiv“ ist ein Gegnertyp mit höherer Grundgesundheit und Verteidigung. „Gepanzert“ ist ein zusätzlicher Modifikator. Er multipliziert die Verteidigung mit 1,6 und das Angriffstempo mit 0,85. Ein Monster kann beides gleichzeitig sein. Andere Modifikatoren ermöglichen etwa Regeneration, Lebensraub oder das Zurückwerfen von Schaden.',
+  },
+  'class-mastery': {
+    question: 'Verliere ich durch den Klassenbonus meine normale Werteauswahl?',
+    answer:
+      'Nein. Auf Level 10 und 30 kannst du deine Spezialfähigkeit verstärken oder ihre Abklingzeit um je eine Sekunde verkürzen. Die normale Werteauswahl und zwei kostenlose neue Würfe bleiben dir erhalten. Die Klassenboni gelten nur für diesen Lauf.',
+  },
+  imprint: {
+    question: 'Wie übertrage ich einen Spezialbonus mit „Einprägen“?',
+    answer:
+      'Wähle unter „Die Schmiede → Einprägen“ einen nicht gesperrten Gegenstand im Inventar mit stärkerem Bonus. Untertyp, Tier und Seltenheit müssen übereinstimmen. Der Gegenstand im Inventar wird zerstört. Deine angelegte Ausrüstung behält ihre Werte und Veredelung. Du zahlst Gold und bei gesperrter Schmiede einen Schmiede-Token.',
+  },
+  'cursed-treasure': {
+    question: 'Verfluchter Schatz: Gold nehmen oder gegen den Mimic kämpfen?',
+    answer:
+      'Ab Etage 7 kannst du vor dieser Wahl stehen. Der Mimic hat 50 % mehr Gesundheit als ein gewöhnlicher Truhen-Mimic. Bei einem Sieg erhältst du mindestens epische Ausrüstung. Schalte den Auto-Modus vorher aus, wenn du kämpfen willst, sonst nimmst du automatisch das Gold.',
+  },
+  'run-history': {
+    question: 'Kann ich einen früheren Lauf teilen?',
+    answer:
+      'Öffne „Menü → Laufverlauf“ und tippe beim Ergebnis auf das Teilen-Symbol. Die letzten zehn Siege, Niederlagen und abgebrochenen Läufe bleiben auf diesem Gerät gespeichert. Du kannst sie nicht fortsetzen.',
   },
 }

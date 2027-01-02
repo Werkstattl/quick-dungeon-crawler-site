@@ -7,9 +7,9 @@ order: 12
 question: Why does my Hammer have Luck but no Vampirism?
 answer: 'Every equipment type has a fixed list of stats it can roll, and that list differs between weapon classes and armour pieces. Hammers use a damage and defence list that includes Luck but never Vampirism, while Swords, Axes, Scythes, Daggers and Flails can roll Vampirism but never Luck. Fresh drops and Forge rerolls use the same list, so a reroll cannot produce a stat outside it.'
 faqId: stat-pools
-reviewed: '2026-11-02'
-gameVersion: '4.4.4'
-sourceRef: 8cd8c7c8018e2790832a2ebf5787bd980df00c0a
+reviewed: '2027-01-02'
+gameVersion: '4.6.1'
+sourceRef: fffe7044b5ba511cce17f453555cfe8d0abad09a
 sources:
   - assets/js/equipment.js
   - assets/js/forge.js
@@ -57,7 +57,7 @@ an entire item contains that stat. Percentages are rounded where needed.
 | **Companion Charm** | Attack twice, Attack Speed, Crit Rate, Crit Damage, Vampirism, Luck, Faster Run | Attack: 25%; others: 12.5% each |
 
 The **Hammer** is the reason the question in the FAQ comes up so often: it is the weapon for
-brawling builds that want HP and Defense next to its damage, and it is one of only three item
+brawling builds that want HP and Defense next to its damage, and it is one of only three regular item
 types that can roll Luck. Vampirism on a weapon means Sword, Axe, Scythe, Dagger or Flail.
 
 ## Finding a specific stat
@@ -91,10 +91,10 @@ three rolls, it preserves three rolls of capacity. See [locked rerolls and charm
 
 ## Same slot, same pool
 
-Sub-types inside a slot share one pool, so a Tower Shield and a Buckler, or Plate and Leather,
-draw from exactly the same list. Two pieces of the same slot differ through their rolled stats,
-level, tier and rarity — never through their name. Only two choices actually change the list: the
-**weapon class**, and whether a head item is a **Helmet or a Mask**.
+Tower shields and Bucklers draw ordinary stats from the same list, as do Plate and Leather.
+The **weapon class** and the choice of **Helmet or Mask** change the ordinary pool within a slot.
+
+The exact subtype also determines which [special bonus](/wiki/imprint/#which-bonuses-can-i-find) can appear separately. For example, Tower can roll Shield Block and Buckler can roll Riposte. They cannot transfer bonuses to each other with Imprint.
 
 ## Caps are a separate limit
 

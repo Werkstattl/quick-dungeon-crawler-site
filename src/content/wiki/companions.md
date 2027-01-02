@@ -7,10 +7,11 @@ order: 7
 question: How do I find and permanently unlock companions?
 answer: 'Wolf Pup is available from the start. Find other companions after winning fights and claiming rewards; eligible companions depend on the defeated enemy’s level. Repeated finds earn permanent unlock progress: Fairy Helper needs 100 points, Mini Dragon 250, Shadow Cat 500 and Phoenix Chick 1,000. Each find adds your current Curse level, capped at 10 points. Once unlocked, that companion joins your roster in its base form at level 1 in every new run.'
 faqId: companions
-reviewed: '2026-11-14'
-gameVersion: '4.4.6'
-sourceRef: 9ed3255910e378801af99199ec8928ee89c738a4
+reviewed: '2027-01-02'
+gameVersion: '4.6.1'
+sourceRef: fffe7044b5ba511cce17f453555cfe8d0abad09a
 sources:
+  - assets/locales/en.json
   - assets/js/companion.js
   - assets/js/combat.js
   - assets/js/main.js
@@ -26,6 +27,12 @@ related:
 **Wolf Pup is available at the start of every run.** Tap **Summon** and select it to make it your active companion. Use **Change** to choose another companion from your current roster once you have found more.
 
 Finding a companion adds it to your roster for the current run. A **permanent unlock** means its base form will also be available at the start of future runs, without having to find it again.
+
+## How to rename a companion
+
+Open **Summon** or **Change**, tap the pencil beside the companion and enter a name of up to **20 characters**. Tap **Confirm** to save it. To restore the species name, clear the field and confirm.
+
+The name stays with that companion through evolution and when you continue the same run. A new run gives you a fresh roster, not the named companions from the previous run.
 
 ## Where to find new companions
 

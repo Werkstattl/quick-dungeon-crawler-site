@@ -7,11 +7,12 @@ order: 8
 question: Why does my attack stat not match the damage I deal?
 answer: 'Attack is an input to damage, not the final hit. An ordinary attack starts at ATK × ATK / (ATK + target DEF), then receives random variation, critical-hit and other bonuses. If the target has as much defense as you have attack, the starting damage is half your attack. A dodged hit deals no damage and gives no Vampirism healing.'
 faqId: damage-defense
-reviewed: '2026-11-15'
-gameVersion: '4.4.6'
-sourceRef: 9ed3255910e378801af99199ec8928ee89c738a4
+reviewed: '2027-01-02'
+gameVersion: '4.6.1'
+sourceRef: fffe7044b5ba511cce17f453555cfe8d0abad09a
 sources:
   - assets/js/combat.js
+  - assets/js/equipment.js
   - assets/js/enemy.js
   - assets/js/affixes.js
   - assets/js/bestiary.js
@@ -82,13 +83,15 @@ For an ordinary **player attack**, the sequence is:
 1. Calculate starting damage from your ATK and the enemy's DEF.
 2. Apply the 90–110% variation, check for a critical hit and round the result.
 3. Apply relevant damage passives, then the Bestiary damage bonus if unlocked for that enemy.
-4. Calculate your Vampirism healing. If the enemy dodges, both damage and healing become zero.
-5. On a successful hit, apply any Open Wounds stack, deal the hit and heal you.
+4. Check for an enemy dodge. A dodge prevents damage, Bleed and Vampirism healing from this hit.
+5. On a successful hit, apply any Opening Strike bonus and Bleed stack. Calculate Vampirism from the hit, deal damage and heal.
 6. Resolve the enemy's Thorned reflection, if present, and validate health totals.
 
 The Bestiary bonus is **1% extra player hit damage against that enemy type after 1,000 kills**. Open Wounds deals its bleeding damage on a separate timer.
 
-In v4.4.6, each successful Open Wounds hit adds one bleed stack, up to **13**, and refreshes the duration to **five seconds**. Each stack deals **0.4% of the enemy's maximum HP per second**, before rounding. At 13 stacks, that is 5.2% per second. This is separate from the ordinary hit formula above; see [Rogue and Blood Surge](/wiki/rogue/) for the ability that interacts with those stacks.
+With **Open Wounds**, each successful hit adds one Bleed stack, up to **13**, and refreshes the duration to **five seconds**. Rogues also inflict Bleed with other passives, up to **five stacks**. See [Rogue and Blood Surge](/wiki/rogue/) for both damage rates.
+
+[Special equipment bonuses](/wiki/imprint/#which-bonuses-can-i-find) can change either side of the exchange. For example, a Horned Helm can boost your first successful strike, while a Tower shield can halve incoming attack damage before Paladin's Heart applies.
 
 An **enemy attack** checks your dodge before applying Paladin's Heart. The resulting incoming damage determines Aegis Thorns reflection. Companion attacks and class abilities have their own handling; the sequence above describes your ordinary attack.
 

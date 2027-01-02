@@ -55,6 +55,10 @@ Desde la versión 4.5.4, toca **Compartir partida** en el resumen. Con **Copiar 
 - [¿Cómo desbloqueo nuevos compañeros?](/es/wiki/faq/#companions)
 - [¿Qué estadísticas aumentan al subir de nivel?](/es/wiki/faq/#level-up-stats)
 - [¿Por qué mi ataque causa menos daño del esperado?](/es/wiki/faq/#damage-defense)
+- [¿La Maestría de clase sustituye la elección de atributo?](/es/wiki/faq/#class-mastery)
+- [¿Cómo transfiero una bonificación especial con «Imbuir»?](/es/wiki/faq/#imprint)
+- [Tesoro maldito: ¿tomo el oro o lucho contra el Mímico?](/es/wiki/faq/#cursed-treasure)
+- [¿Puedo compartir una partida anterior?](/es/wiki/faq/#run-history)
 - [¿Cómo puedo escuchar mi música o un pódcast mientras juego?](/es/wiki/faq/#audio-settings)
 
 En el juego, toca el signo de interrogación junto a **Estadísticas** para consultar la descripción de cada estadística del personaje.

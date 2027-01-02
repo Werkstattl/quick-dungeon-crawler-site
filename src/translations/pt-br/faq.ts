@@ -47,7 +47,7 @@ export const faq: Record<string, { question: string; answer: string }> = {
   refining: {
     question: 'Como refino um item?',
     answer:
-      'Abra a forja pelo ícone da bigorna e escolha um item em “Refinar”. Confira a prévia e confirme em “Refinar Equipamento”. Até +5, você só precisa de ouro e Pedras de Refino. Se a forja estiver bloqueada, a partir da passagem de +5 para +6 você também precisa de uma ficha da forja por etapa. Para itens abaixo do nível 100, o limite é +10. Com Núcleos de Guardião, você pode refinar equipamentos de nível 100 além desse limite.',
+      'No inventário, abra “A Forja” ao lado de “Menu”. Escolha um item em “Refinar” e confira o nível no botão, por exemplo “Melhorar para +5”. Até +5, bastam ouro e Pedras de Refino. A partir de +6, se a Forja estiver bloqueada, cada etapa também custa uma ficha da forja. Para passar de +10, você precisa de equipamento de nível 100 e Núcleos de Guardião.',
   },
   curse: {
     question: 'Qual é o nível máximo de maldição e como faço para desbloqueá-lo?',
@@ -97,16 +97,36 @@ export const faq: Record<string, { question: string; answer: string }> = {
   'paladin-healing': {
     question: 'Quanto a Bênção Divina do Paladino cura?',
     answer:
-      '“Bênção Divina” recupera 80% da sua vida máxima, com arredondamento para o ponto inteiro mais próximo, sem ultrapassar a vida que falta. Em combate, a recarga leva 10 segundos. No modo automático, se o uso automático da habilidade especial estiver ativo, o Paladino espera até ficar com 40% de vida ou menos e ter tanto o ataque quanto a habilidade disponíveis.',
+      '“Bênção Divina” começa curando 80% da vida máxima, com 10 segundos de recarga. Cada escolha de Maestria de classe acrescenta 10 pontos percentuais à cura ou reduz a recarga em um segundo. A cura não ultrapassa a vida que falta. Com habilidades automáticas no modo automático, o Paladino espera até ter 40% de vida ou menos e o ataque e a habilidade disponíveis.',
   },
   'rogue-special-ability': {
     question: 'Como o sangramento aumenta o dano do Surto Sangrento do Ladino?',
     answer:
-      '“Surto Sangrento” desfere um único golpe com dano equivalente a 1,1 vez o seu ataque. Cada acúmulo de sangramento no inimigo aumenta esse dano inicial em 5%. Com “Feridas Abertas”, você pode chegar a 13 acúmulos. Assim, o golpe chega a causar 1,815 vez o seu ataque antes de considerar a defesa e os demais modificadores.',
+      'O Ladino acumula até 5 cargas de sangramento com qualquer passiva ou 13 com “Feridas Abertas”. “Surto Sangrento” parte de 1,1 vez o ataque. Cada carga já presente soma 5% desse valor inicial. No limite, isso equivale a 1,375 ou 1,815 vez o ataque antes da defesa e de outros efeitos.',
   },
   'monster-modifiers': {
     question: 'Qual é a diferença entre um monstro “Defensivo” e um “Blindado”?',
     answer:
       '“Defensivo” é um tipo de inimigo com mais vida e defesa de base. “Blindado” é um modificador extra que multiplica a defesa por 1,6 e a velocidade de ataque por 0,85. Um monstro pode ser as duas coisas ao mesmo tempo. Outros modificadores permitem, por exemplo, regenerar vida, usar Vampirismo ou refletir dano.',
+  },
+  'class-mastery': {
+    question: 'A Maestria de classe substitui a escolha de atributo?',
+    answer:
+      'Não. Nos níveis 10 e 30, você pode fortalecer a habilidade especial ou reduzir a recarga em um segundo. Você ainda escolhe um atributo e pode sortear as opções de novo duas vezes de graça. Os bônus só valem nesta partida.',
+  },
+  imprint: {
+    question: 'Como transfiro um bônus especial com “Gravar”?',
+    answer:
+      'Em “A Forja → Gravar”, escolha um item desbloqueado do inventário com um bônus maior. O subtipo, o patamar e a raridade precisam ser iguais. O item do inventário será destruído. O item equipado mantém os atributos e o refino. Você paga ouro e, se a Forja estiver bloqueada, uma ficha da forja.',
+  },
+  'cursed-treasure': {
+    question: 'Tesouro amaldiçoado: pegar o ouro ou enfrentar o Mímico?',
+    answer:
+      'A partir do andar 7, você pode escolher entre ouro sem combate e um Mímico com 50% mais vida que o de um baú comum. A vitória garante um item épico ou melhor. O modo automático pega o ouro. Desative-o antes do encontro se quiser lutar.',
+  },
+  'run-history': {
+    question: 'Posso compartilhar uma partida anterior?',
+    answer:
+      'Abra “Menu → Histórico de partidas” e toque no ícone de compartilhar ao lado do resultado. O dispositivo guarda até dez resultados recentes, incluindo vitórias, derrotas e partidas abandonadas. Não é possível retomar essas partidas.',
   },
 }

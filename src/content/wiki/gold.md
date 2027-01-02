@@ -7,9 +7,9 @@ order: 3
 question: What should I spend gold on?
 answer: 'Gold pays for blessings, shrine healing, merchant offers, Forge actions and extra level-up rerolls after the two free rerolls. You can refine equipment up to +5 with just gold and Refine Stones. The Floor 13 blacksmith sells one Forge Token for 10,000 gold at Curse 1–5 or two for 20,000 gold at Curse 6–15. Keep enough gold for your current run. In normal mode, unused gold survives death.'
 faqId: gold
-reviewed: '2026-12-12'
-gameVersion: '4.5.1'
-sourceRef: a0c2d79d7366c624ec7cde060bebc2c067c82ad9
+reviewed: '2027-01-02'
+gameVersion: '4.6.1'
+sourceRef: fffe7044b5ba511cce17f453555cfe8d0abad09a
 sources:
   - assets/js/dungeon.js
   - assets/js/forge.js
@@ -36,7 +36,7 @@ Gold has several uses throughout a run. Some spending opportunities appear as du
 | Wandering equipment merchant | An equipment offer on Floor 8                                                                  |
 | Wandering blacksmith         | A Forge Token offer on Floor 13 when the Forge is not unlocked                                 |
 | Level-up rerolls             | Another set of stat choices after the two free rerolls are used |
-| The Forge                    | Merging, rerolling or refining equipment, with additional requirements depending on the action |
+| The Forge                    | Merging, rerolling, refining or transferring a special bonus with [Imprint](/wiki/imprint/) |
 
 Costs are shown before you confirm. Blessing and merchant costs can vary with your progress, so check the actual offer before spending.
 
@@ -53,7 +53,7 @@ These are recommendations, not a required spending order. A healthy run and a ne
 
 ## How Forge Tokens work
 
-Since v4.5.1, refining equipment **up to and including +5** costs gold and Refine Stones only. If your Forge is locked, you spend **one Forge Token** each time you merge items, reroll equipment stats or refine an item to **+6 or higher**.
+Refining equipment **up to and including +5** costs gold and Refine Stones only. If your Forge is locked, you spend **one Forge Token** each time you merge items, reroll equipment stats, imprint a bonus or refine an item to **+6 or higher**.
 
 The wandering blacksmith sells tokens on Floor 13 if your Forge is locked.
 
@@ -84,4 +84,4 @@ Blessings are run bonuses. Gold invested in a blessing does not create a permane
 
 Selling unused equipment is another way to build your gold balance. Compare an item before selling it, especially if it has attributes you need or could be used for merging.
 
-Use bulk selling and automatic selling carefully: their filters decide which items are sold. In Auto Mode, an item is sold if **either** the rarity filter **or** the level filter matches. To keep all drops, set rarity to **Off** and level to **0**. See [auto-selling examples](/wiki/auto-mode/#auto-selling-either-filter-can-sell-a-drop) before turning either filter on.
+In Auto Mode, **either** sale filter can sell a drop. **Keep Imprint upgrades** protects matching upgrades from those filters, not from manual bulk sales. To keep all drops, set rarity to **Off** and level to **0**. See [auto-selling examples](/wiki/auto-mode/#auto-selling-either-filter-can-sell-a-drop).

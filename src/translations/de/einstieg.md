@@ -55,6 +55,10 @@ Ab Version 4.5.4 kannst du in der Zusammenfassung auf **Lauf teilen** tippen. Mi
 - [Wie schalte ich neue Begleiter frei?](/de/wiki/faq/#companions)
 - [Welche Werte steigen beim Stufenaufstieg?](/de/wiki/faq/#level-up-stats)
 - [Warum verursacht mein Angriff weniger Schaden als erwartet?](/de/wiki/faq/#damage-defense)
+- [Verliere ich durch den Klassenbonus meine normale Werteauswahl?](/de/wiki/faq/#class-mastery)
+- [Wie übertrage ich einen Spezialbonus mit „Einprägen“?](/de/wiki/faq/#imprint)
+- [Verfluchter Schatz: Gold nehmen oder gegen den Mimic kämpfen?](/de/wiki/faq/#cursed-treasure)
+- [Kann ich einen früheren Lauf teilen?](/de/wiki/faq/#run-history)
 - [Wie kann ich beim Spielen eigene Musik oder Podcasts hören?](/de/wiki/faq/#audio-settings)
 
 Im Spiel findest du neben **Werte** ein Fragezeichen. Tippe darauf, um die einzelnen Charakterwerte nachzuschlagen.
