@@ -47,7 +47,7 @@ export const faq: Record<string, { question: string; answer: string }> = {
   refining: {
     question: 'Comment améliorer un objet ?',
     answer:
-      'Ouvrez la forge à l’aide de l’icône en forme d’enclume et choisissez un objet dans « Améliorer ». Vérifiez l’aperçu et confirmez avec « Améliorer l’équipement ». Jusqu’à +5 inclus, il suffit d’or et de pierres d’amélioration. Si la forge est verrouillée, il faut aussi un jeton de forge par amélioration à partir du passage de +5 à +6. En dessous du niveau 100, la limite est de +10. Pour l’équipement de niveau 100, vous pouvez aller plus loin grâce aux noyaux de gardien.',
+      'Dans l’inventaire, ouvrez « La forge » à côté de « Menu ». Choisissez un objet sous « Améliorer » et vérifiez le niveau indiqué, par exemple « Améliorer à +5 ». Jusqu’à +5, il faut de l’or et des pierres d’amélioration. Dès +6, comptez aussi un jeton par amélioration si la forge est verrouillée. Pour dépasser +10, il faut un équipement de niveau 100 et des noyaux de gardien.',
   },
   curse: {
     question: 'Quel est le niveau de malédiction maximal et comment le débloquer ?',
@@ -97,16 +97,36 @@ export const faq: Record<string, { question: string; answer: string }> = {
   'paladin-healing': {
     question: 'Combien de PV le paladin récupère-t-il avec « Bénédiction divine » ?',
     answer:
-      '« Bénédiction divine » restaure 80 % de vos PV maximum, arrondis au point le plus proche, sans dépasser le nombre de PV manquants. En combat, le temps de recharge est de 10 secondes. Si vous activez l’utilisation automatique de la capacité spéciale en mode auto, le paladin attend qu’il ne lui reste plus que 40 % de ses PV ou moins et que son attaque et sa capacité soient toutes deux disponibles.',
+      '« Bénédiction divine » rend au départ 80 % de vos PV maximum, avec 10 secondes de recharge. Chaque choix de Maîtrise de classe ajoute 10 points de pourcentage de soins ou réduit la recharge d’une seconde. Les soins ne dépassent pas les PV manquants. En mode auto avec les capacités automatiques, le paladin attend d’avoir 40 % de PV ou moins et que son attaque et sa capacité soient prêtes.',
   },
   'rogue-special-ability': {
     question: 'Comment le saignement renforce-t-il l’« Afflux sanguin » du voleur ?',
     answer:
-      '« Afflux sanguin » porte un seul coup qui inflige des dégâts équivalant à 1,1 fois votre attaque. Chaque cumul de saignement sur l’ennemi augmente ces dégâts de base de 5 %. Avec « Plaies ouvertes », vous pouvez atteindre 13 cumuls. Les dégâts du coup atteignent alors 1,815 fois votre attaque avant la prise en compte de la défense et des autres modificateurs.',
+      'Le voleur peut cumuler jusqu’à 5 charges de saignement avec n’importe quel passif, ou 13 avec « Plaies ouvertes ». « Afflux sanguin » part de 1,1 fois votre attaque. Chaque charge déjà présente ajoute 5 % de cette valeur de départ. Au maximum, cela donne 1,375 ou 1,815 fois votre attaque avant la défense et les autres effets.',
   },
   'monster-modifiers': {
     question: 'Quelle est la différence entre un monstre « Défensif » et un monstre « Blindé » ?',
     answer:
       '« Défensif » désigne un type d’ennemi dont les valeurs de base de santé et de défense sont plus élevées. « Blindé » est un modificateur supplémentaire qui multiplie la défense par 1,6 et la vitesse d’attaque par 0,85. Un monstre peut être les deux à la fois. D’autres modificateurs permettent par exemple de se régénérer, de voler de la vie ou de renvoyer des dégâts.',
+  },
+  'class-mastery': {
+    question: 'La Maîtrise de classe remplace-t-elle le choix de statistique ?',
+    answer:
+      'Non. Aux niveaux 10 et 30, vous pouvez renforcer votre capacité spéciale ou réduire son temps de recharge d’une seconde. Vous gardez votre choix de statistique et vos deux relances gratuites. Ces bonus ne valent que pour la partie en cours.',
+  },
+  imprint: {
+    question: 'Comment transférer un bonus spécial avec « Imprégner » ?',
+    answer:
+      'Dans « La forge → Imprégner », choisissez un objet non verrouillé de l’inventaire avec un meilleur bonus. Le sous-type, le palier et la rareté doivent correspondre. L’objet de l’inventaire est détruit. L’objet équipé conserve ses statistiques et ses améliorations. Il faut de l’or et, si la forge est verrouillée, un jeton de forge.',
+  },
+  'cursed-treasure': {
+    question: 'Trésor maudit : prendre l’or ou combattre la Mimique ?',
+    answer:
+      'À partir de l’étage 7, vous pouvez choisir entre l’or sans combat et une Mimique avec 50 % de PV de plus que celle d’un coffre ordinaire. Une victoire garantit un objet au moins épique. Le mode auto prend l’or. Désactivez-le avant la rencontre pour combattre.',
+  },
+  'run-history': {
+    question: 'Puis-je partager une partie précédente ?',
+    answer:
+      'Ouvrez « Menu → Historique des parties » et touchez l’icône de partage à côté du résultat. L’appareil conserve les dix derniers résultats, victoires, défaites et abandons compris. Vous ne pouvez pas reprendre ces parties.',
   },
 }

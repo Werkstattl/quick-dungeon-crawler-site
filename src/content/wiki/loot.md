@@ -7,9 +7,9 @@ order: 11
 question: What are the Legendary and Heirloom drop chances?
 answer: 'In Quick Dungeon Crawler, ordinary generated equipment has a 2% Legendary chance and a 1.2% Heirloom chance. These are chances per item, not per enemy. Against an ordinary enemy without affixes and with 0 Luck, the Heirloom chance is 0.4% per defeated enemy. Luck increases equipment drop chance; Curse increases item tier. Neither changes the ordinary rarity percentages. Defeating a Dungeon Monarch guarantees a Heirloom equipment reward.'
 faqId: loot-rarity
-reviewed: '2026-11-15'
-gameVersion: '4.4.6'
-sourceRef: 9ed3255910e378801af99199ec8928ee89c738a4
+reviewed: '2027-01-02'
+gameVersion: '4.6.1'
+sourceRef: fffe7044b5ba511cce17f453555cfe8d0abad09a
 sources:
   - assets/js/enemy.js
   - assets/js/equipment.js
@@ -69,6 +69,7 @@ More attempts improve your opportunities over time. These are independent random
 
 ## Monarchs and merchants are exceptions
 
+- **[Cursed Treasure](/wiki/cursed-treasure/):** defeating this optional Mimic guarantees an **Epic or better** item. Ordinary chest Mimics do not have this guarantee.
 - **Dungeon Monarch:** equipment drops are guaranteed, and the reward is forced to **Heirloom** rarity.
 - **Wandering equipment merchant:** purchased equipment has a minimum rarity of **Rare**. An ordinary Common or Uncommon rarity result is raised to Rare; higher rarity results remain possible.
 - **Forge merging:** the new item's rarity follows the merge recipe rather than this random rarity table. See [merge, reroll or refine](/wiki/equipment/#merge-reroll-or-refine).

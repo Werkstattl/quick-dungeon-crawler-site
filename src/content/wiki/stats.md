@@ -7,9 +7,9 @@ order: 9
 question: Do level-up bonuses multiply my equipment stats?
 answer: 'Health, attack and defense level-up bonuses apply to your base stats from allocation and class, with equipment added afterward. They do not multiply the equipment contribution. Stats such as Crit Rate and Vampirism instead gain percentage points. Compare the displayed improvement and your character caps when choosing an upgrade.'
 faqId: level-up-stats
-reviewed: '2026-11-02'
-gameVersion: '4.4.4'
-sourceRef: 8cd8c7c8018e2790832a2ebf5787bd980df00c0a
+reviewed: '2027-01-02'
+gameVersion: '4.6.1'
+sourceRef: fffe7044b5ba511cce17f453555cfe8d0abad09a
 sources:
   - assets/js/main.js
   - assets/js/player.js
@@ -85,11 +85,13 @@ You also get a choice from three randomly offered stats. The selectable bonuses 
 | Dodge        | 0.3 percentage points                              |
 | Luck         | 1 point, if **Luck as level up option** is enabled |
 
-The choice screen offers **two free rerolls**, followed by additional rerolls paid for with gold. Each reroll draws a new set of three choices from the same pool; stats from the previous screen can appear again. The screen also shows an estimated improvement alongside choices when that value can be calculated. Use it together with your current stats and caps. The automatic bonus and your selected bonus are separate gains.
+At levels **10 and 30**, [Class Mastery](/wiki/class-mastery/) gives you an extra choice before the regular stats. You still get **two free stat rerolls**, followed by additional rerolls paid for with gold. Each reroll draws three choices from the same pool; stats from the previous screen can appear again.
+
+For HP, ATK, DEF and attack speed, the percentage in parentheses estimates the gain relative to your current total. For Vampirism, Crit Rate, Crit Damage, Dodge and Luck, the arrow shows the current and resulting values after caps. For example, **50% → 53%** Crit Damage adds three percentage points, regardless of Crit Rate.
 
 ## Why a health upgrade can look small
 
-For HP, the calculation is:
+Before any [Blood Altar](/wiki/blood-altar/) penalty, the calculation is:
 
 > **Maximum HP = round(base HP × (1 + HP bonus / 100) + equipment HP)**
 

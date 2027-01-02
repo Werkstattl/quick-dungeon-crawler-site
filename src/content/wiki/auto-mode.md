@@ -7,10 +7,11 @@ order: 4
 question: How do I set up Auto Mode without selling equipment I want to keep?
 answer: 'Open Menu → Auto Mode, enable Show Auto Button when the feature is unlocked, choose your settings and press Apply. Use the Auto button to start or stop it. To keep all new equipment, set Auto-sell below rarity to Off and Auto-sell below level to 0: either filter can independently sell a drop. Auto Attack is a separate combat setting.'
 faqId: auto-mode
-reviewed: '2026-12-20'
-gameVersion: '4.5.4'
-sourceRef: 79208222e69dfb175f2aa536d36548559db070ca
+reviewed: '2027-01-02'
+gameVersion: '4.6.1'
+sourceRef: fffe7044b5ba511cce17f453555cfe8d0abad09a
 sources:
+  - assets/locales/en.json
   - assets/js/automode.js
   - assets/js/main.js
   - assets/js/combat.js
@@ -42,7 +43,7 @@ When a run resets, Auto Mode switches off. Turn it on again when you are ready f
 
 If you want ordinary attacks to repeat during automated exploration, enable Auto Attack too. If you want to choose dungeon events yourself but avoid tapping every attack, use Auto Attack on its own.
 
-The **Special Ability** setting requires active Auto Mode. It uses a ready ability when the attack is also ready, with class-specific conditions: a Paladin waits until health is at or below 40%; a Rogue with Open Wounds waits for at least four bleed stacks. See the [Paladin](/wiki/paladin/) and [Rogue](/wiki/rogue/) guides for those abilities.
+The **Special Ability** setting requires active Auto Mode. A [Paladin](/wiki/paladin/) waits for **40% HP or less** and a [Rogue](/wiki/rogue/) waits for **at least two Bleed stacks**, regardless of passive. Both need a ready ability and attack. A Scout can use Tumble between attacks without delaying the next one.
 
 ## Dungeon decisions
 
@@ -58,6 +59,8 @@ The **Special Ability** setting requires active Auto Mode. It uses a ready abili
 
 Disabling **Engage** leaves the decisions above to you. Other features, such as Auto Attack or automatic special abilities, have their own conditions.
 
+[Cursed Treasure](/wiki/cursed-treasure/) is an exception: Auto Mode takes the gold even with **Engage** off. Turn off Auto Mode before choosing a path if you want to fight the Mimic.
+
 ### Blood Altar (4.5.4)
 
 The [Blood Altar](/wiki/blood-altar/) has its own setting, separate from **Heal** and **Engage**. Auto Mode defaults to **Ignore**. To trade Max HP for ATK until the next floor, pick an offer and press **Apply**. If the offer would exceed the floor bonus limit, you keep your HP and get no bonus.
@@ -67,11 +70,13 @@ The [Blood Altar](/wiki/blood-altar/) has its own setting, separate from **Heal*
 ## Stop conditions and level-up choices
 
 - **Stop at floor:** switches Auto Mode off and pauses exploration when you reach or pass the chosen floor. A new installation defaults to **20**; **0** disables this stop. If you try to enable Auto Mode at or above the target floor, it stops again immediately. Raise the target or use 0 to continue automatically.
-- **Stop when a new pet is found:** switches Auto Mode off and pauses exploration after a successful new companion find, so you can inspect it.
+- **Stop when a new companion is found:** switches Auto Mode off and pauses exploration after a successful new companion find, so you can inspect it.
 - **Stop at villages:** see [Auto Mode and towns](/wiki/towns/#auto-mode-and-towns) for the stop and skip settings.
-- **Stop at level-up:** pauses exploration for your stat choice. Unlike the floor and pet stops, it does not switch the Auto Mode toggle off.
+- **Stop at level-up:** pauses exploration for your stat choice. Unlike the floor and companion stops, it does not switch the Auto Mode toggle off.
 
 With **Stop at level-up** disabled, you can set up to **three Level-up stats** in priority order. Auto Mode picks the highest-priority stat among the offered choices. If none is offered, it uses the available free rerolls; after those are exhausted, it picks the first offered option. It does **not** spend gold on additional rerolls. Without any priorities, it leaves the stat choice to you.
+
+With **Stop at level-up** off, [Class Mastery](/wiki/class-mastery/) uses its own setting even if you leave all stat priorities empty. Choose **Stronger effect** (the default) or **Shorter cooldown**.
 
 See [level-up bonuses and stat caps](/wiki/stats/) before choosing priorities. A preferred stat is not necessarily useful once your character reaches its cap.
 
@@ -82,7 +87,9 @@ Auto-selling applies to newly generated equipment while Auto Mode is active. The
 - **Auto-sell below rarity** sells items strictly below the selected rarity. Choosing Rare sells Common and Uncommon, but not Rare. **All** sells every eligible drop; **Off** disables only this rarity rule.
 - **Auto-sell below level** sells items strictly below the selected item level. Choosing 50 sells level 49 and lower, but not level 50. **0** disables only this level rule.
 
-For example, with **Rare** and **50**, a level-80 Common item is sold by the rarity rule, and a level-40 Heirloom is sold by the level rule. A level-50 Rare item passes both filters and is kept.
+With **Keep Imprint upgrades** off (the default), **Rare** and **50** sell a level-80 Common item by rarity and a level-40 Heirloom by level. A level-50 Rare item passes both filters and is kept.
+
+Enable **Keep Imprint upgrades** to spare drops with a stronger special bonus for matching equipped gear, even with **All** selected. This only prevents automatic sale. It does not lock the item or use [Imprint](/wiki/imprint/) for you.
 
 **To disable auto-selling completely, use Off and 0 together.** Turning off just one filter leaves the other active. Locked items are excluded, but fresh drops are not automatically locked for you.
 
@@ -96,4 +103,4 @@ That ranking is not a full combat simulation. An expensive item can still be a p
 
 ## A cautious first setup
 
-Our recommendation while learning is to keep auto-selling at **Off / 0**, enable **Stop at level-up** and **Stop when a new pet is found**, and choose a stop floor you are comfortable reaching. Inspect a few runs before allowing automatic sales or stat choices. Keep a [manual save export](/wiki/save-data/#export-a-backup) before experimenting with settings that can sell equipment.
+Our recommendation while learning is to keep auto-selling at **Off / 0**, enable **Stop at level-up** and **Stop when a new companion is found**, and choose a stop floor you are comfortable reaching. Inspect a few runs before allowing automatic sales or stat choices. Keep a [manual save export](/wiki/save-data/#export-a-backup) before experimenting with settings that can sell equipment.

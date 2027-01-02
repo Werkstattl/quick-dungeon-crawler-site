@@ -47,7 +47,7 @@ export const faq: Record<string, { question: string; answer: string }> = {
   refining: {
     question: '¿Cómo mejoro un objeto?',
     answer:
-      'Abre la Forja con el icono del yunque y elige un objeto en «Mejorar». Revisa la vista previa y confirma con «Mejorar equipo». Hasta +5 inclusive, solo necesitas oro y piedras de mejora. Si la Forja está bloqueada, a partir del paso de +5 a +6 también necesitas una ficha de forja por cada mejora. Por debajo del nivel 100, el límite es +10. Si el equipo es de nivel 100, puedes seguir mejorándolo con núcleos de guardián.',
+      'En el inventario, abre «La Forja» junto a «Menú». Elige un objeto en «Mejorar» y comprueba el nivel del botón, por ejemplo «Mejorar a +5». Hasta +5 necesitas oro y piedras de mejora. Desde +6, si la Forja está bloqueada, también gastas una ficha de forja por mejora. Para superar +10 necesitas equipo de nivel 100 y núcleos de guardián.',
   },
   curse: {
     question: '¿Cuál es el nivel máximo de maldición y cómo lo desbloqueo?',
@@ -97,16 +97,36 @@ export const faq: Record<string, { question: string; answer: string }> = {
   'paladin-healing': {
     question: '¿Cuánta salud recupera el paladín con «Bendición Divina»?',
     answer:
-      '«Bendición Divina» restaura el 80 % de tu salud máxima, redondeado al punto más cercano y sin superar la cantidad que te falta. En combate, el tiempo de reutilización es de 10 segundos. Si activas el uso automático de la habilidad especial en el modo automático, el paladín espera hasta que le quede un 40 % de salud o menos y estén disponibles tanto el ataque como la habilidad.',
+      '«Bendición Divina» empieza con un 80 % de tu salud máxima y 10 segundos de recarga. Cada mejora de Maestría de clase añade 10 puntos porcentuales de curación o resta un segundo de recarga. No puedes superar tu salud máxima. Con el uso automático de habilidades, el paladín espera a tener un 40 % de salud o menos y el ataque y la habilidad disponibles.',
   },
   'rogue-special-ability': {
     question: '¿Cómo potencia el sangrado la «Oleada sangrienta» del pícaro?',
     answer:
-      '«Oleada sangrienta» asesta un solo golpe que inflige un daño equivalente a 1,1 veces tu ataque. Cada acumulación de sangrado en el enemigo aumenta ese daño inicial un 5 %. Con «Heridas abiertas» puedes alcanzar hasta 13 acumulaciones. Así, el daño del golpe llega a 1,815 veces tu ataque antes de aplicar la defensa y los demás modificadores.',
+      'El pícaro acumula hasta 5 cargas de sangrado con cualquier pasiva, o 13 con «Heridas abiertas». «Oleada sangrienta» parte de 1,1 veces tu ataque. Cada carga previa suma un 5 % de ese valor inicial. Al llegar al límite equivale a 1,375 o 1,815 veces tu ataque antes de aplicar la defensa y otros efectos.',
   },
   'monster-modifiers': {
     question: '¿Qué diferencia hay entre un monstruo «Defensivo» y uno «Acorazado»?',
     answer:
       '«Defensivo» es un tipo de enemigo con más salud y defensa de base. «Acorazado» es un modificador adicional que multiplica la defensa por 1,6 y la velocidad de ataque por 0,85. Un monstruo puede ser ambas cosas a la vez. Otros modificadores permiten, por ejemplo, regenerar salud, robar vida o reflejar daño.',
+  },
+  'class-mastery': {
+    question: '¿La Maestría de clase sustituye la elección de atributo?',
+    answer:
+      'No. En los niveles 10 y 30 puedes potenciar tu habilidad especial o reducir su tiempo de recarga un segundo. Conservas la elección de atributo y las dos tiradas gratuitas. Las mejoras solo duran esta partida.',
+  },
+  imprint: {
+    question: '¿Cómo transfiero una bonificación especial con «Imbuir»?',
+    answer:
+      'En «La Forja → Imbuir», elige un objeto sin bloquear del inventario con una bonificación superior. Deben coincidir el subtipo, el grado y la rareza. El objeto del inventario se destruye. El que llevas equipado conserva sus atributos y mejoras. Pagas oro y, si la Forja está bloqueada, una ficha de forja.',
+  },
+  'cursed-treasure': {
+    question: 'Tesoro maldito: ¿tomo el oro o lucho contra el Mímico?',
+    answer:
+      'A partir del piso 7 puedes elegir entre el oro seguro y un Mímico con un 50 % más de salud que el de un cofre normal. Si ganas, recibirás un objeto épico o mejor. Desactiva antes el modo automático si quieres luchar, porque siempre elige el oro.',
+  },
+  'run-history': {
+    question: '¿Puedo compartir una partida anterior?',
+    answer:
+      'Abre «Menú → Historial de partidas» y toca el icono de compartir junto al resultado. Este dispositivo guarda hasta diez resultados recientes, incluidas victorias, derrotas y partidas abandonadas. No puedes reanudar esas partidas.',
   },
 }

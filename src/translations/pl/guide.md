@@ -55,6 +55,10 @@ Od wersji 4.5.4 na ekranie podsumowania możesz wybrać **Udostępnij wynik**. O
 - [Jak odblokować nowych towarzyszy?](/pl/wiki/faq/#companions)
 - [Które statystyki rosną przy awansie?](/pl/wiki/faq/#level-up-stats)
 - [Dlaczego zadaję mniej obrażeń niż oczekuję?](/pl/wiki/faq/#damage-defense)
+- [Czy Mistrzostwo klasy zastępuje wybór statystyki?](/pl/wiki/faq/#class-mastery)
+- [Jak przenieść premię specjalną opcją „Odciśnij”?](/pl/wiki/faq/#imprint)
+- [Przeklęty skarb: wziąć złoto czy walczyć z mimikiem?](/pl/wiki/faq/#cursed-treasure)
+- [Czy mogę udostępnić wynik wcześniejszej wyprawy?](/pl/wiki/faq/#run-history)
 - [Jak słuchać własnej muzyki lub podcastów podczas gry?](/pl/wiki/faq/#audio-settings)
 
 Dotknij znaku zapytania obok **statystyk** w grze, aby poznać znaczenie każdej z nich.

@@ -32,7 +32,7 @@ export const faq: Record<string, { question: string; answer: string }> = {
   'auto-mode': {
     question: 'Jak zapobiec sprzedaży sprzętu w trybie automatycznym?',
     answer:
-      'W menu otwórz „Tryb automatyczny”. Po odblokowaniu trybu włącz opcję „Pokaż przycisk Auto”. Ustaw „Automatyczna sprzedaż poniżej rzadkości” na „Wył.”, a „Automatyczna sprzedaż poniżej poziomu” na 0. Każdy z tych filtrów może niezależnie uruchomić sprzedaż. Zastosuj ustawienia. Przyciskiem Auto możesz teraz włączać i wyłączać ten tryb. „Automatyczny atak” to osobne ustawienie walki.',
+      'W menu otwórz „Tryb automatyczny”. Po odblokowaniu trybu włącz opcję „Pokaż przycisk auto”. Ustaw „Autosprzedaż poniżej rzadkości” na „Wył.”, a „Autosprzedaż poniżej poziomu” na 0. Każdy z tych filtrów może niezależnie uruchomić sprzedaż. Zastosuj ustawienia. Przyciskiem Auto możesz teraz włączać i wyłączać ten tryb. „Autoatak” to osobne ustawienie walki.',
   },
   gold: {
     question: 'Na co warto wydawać złoto?',
@@ -47,7 +47,7 @@ export const faq: Record<string, { question: string; answer: string }> = {
   refining: {
     question: 'Jak ulepszyć przedmiot?',
     answer:
-      'Otwórz kuźnię ikoną kowadła i wybierz przedmiot w zakładce „Ulepszanie”. Sprawdź podgląd i potwierdź przyciskiem „Ulepsz sprzęt”. Do +5 włącznie wystarczą złoto i kamienie ulepszeń. Jeśli kuźnia jest zablokowana, od przejścia z +5 na +6 potrzebujesz dodatkowo jednego żetonu kuźni na każdy stopień ulepszenia. Sprzęt poniżej poziomu 100 można ulepszyć maksymalnie do +10. Sprzęt na poziomie 100 możesz ulepszać dalej za pomocą rdzeni strażników.',
+      'W ekwipunku wybierz „Kuźnia” obok „Menu”. W zakładce „Ulepsz” wybierz przedmiot i sprawdź poziom na przycisku, np. „Ulepsz do +5”. Do +5 potrzebujesz złota i kamieni ulepszenia. Od +6 przy zablokowanej kuźni wydasz też jeden żeton kuźni na każde ulepszenie. Powyżej +10 potrzebujesz sprzętu na poziomie 100 i rdzeni strażnika.',
   },
   curse: {
     question: 'Jaki jest najwyższy poziom klątwy i jak go odblokować?',
@@ -97,16 +97,36 @@ export const faq: Record<string, { question: string; answer: string }> = {
   'paladin-healing': {
     question: 'Ile zdrowia przywraca „Boskie błogosławieństwo” paladyna?',
     answer:
-      '„Boskie błogosławieństwo” przywraca 80% maksymalnego zdrowia po zaokrągleniu do pełnych punktów, ale nie więcej, niż ci brakuje. W walce czas odnowienia wynosi 10 sekund. Jeśli w trybie automatycznym włączysz automatyczne używanie zdolności specjalnej, paladyn poczeka, aż zdrowie spadnie do 40% lub mniej i zarówno atak, jak i zdolność będą gotowe do użycia.',
+      '„Boskie błogosławieństwo” przywraca początkowo 80% maksymalnego zdrowia i odnawia się w 10 sekund. Każdy wybór w Mistrzostwie klasy zwiększa leczenie o 10 punktów procentowych lub skraca odnowienie o sekundę. Odzyskasz najwyżej tyle zdrowia, ile ci brakuje. Przy automatycznym użyciu zdolności paladyn czeka, aż ma 40% zdrowia lub mniej, a atak i zdolność są gotowe.',
   },
   'rogue-special-ability': {
-    question: 'Jak krwawienie wzmacnia „Przypływ krwi” łotrzyka?',
+    question: 'Jak krwawienie wzmacnia „Krwawy przypływ” łotra?',
     answer:
-      '„Przypływ krwi” zadaje jeden cios o sile 1,1 × wartość ataku. Każdy ładunek krwawienia na przeciwniku zwiększa te początkowe obrażenia o 5%. Dzięki „Otwartym ranom” możesz nałożyć do 13 ładunków. Wtedy przed uwzględnieniem obrony i innych modyfikatorów cios zadaje obrażenia równe 1,815-krotności twojego ataku.',
+      'Łotr nakłada do 5 ładunków krwawienia z dowolną zdolnością pasywną, a z „Otwartymi ranami” do 13. „Krwawy przypływ” zaczyna od 1,1 × siła ataku. Każdy wcześniejszy ładunek dodaje 5% tej wartości początkowej. Przy maksymalnej liczbie ładunków daje to 1,375 lub 1,815 razy siłę ataku przed uwzględnieniem obrony i innych efektów.',
   },
   'monster-modifiers': {
     question: 'Czym różni się potwór „Defensywny” od „Opancerzonego”?',
     answer:
       '„Defensywny” to typ przeciwnika o wyższym podstawowym zdrowiu i obronie. „Opancerzony” to dodatkowy modyfikator, który mnoży obronę przez 1,6, a szybkość ataku przez 0,85. Potwór może mieć obie cechy jednocześnie. Inne modyfikatory pozwalają mu na przykład regenerować zdrowie, kraść życie lub odbijać obrażenia.',
+  },
+  'class-mastery': {
+    question: 'Czy Mistrzostwo klasy zastępuje wybór statystyki?',
+    answer:
+      'Nie. Na poziomach 10 i 30 możesz wzmocnić zdolność specjalną lub skrócić jej czas odnowienia o sekundę. Nadal wybierasz statystykę i masz dwa darmowe ponowne losowania. Te premie działają tylko podczas tej wyprawy.',
+  },
+  imprint: {
+    question: 'Jak przenieść premię specjalną opcją „Odciśnij”?',
+    answer:
+      'Wybierz „Kuźnia → Odciśnij” i niezablokowany przedmiot z ekwipunku z lepszą premią. Podtyp, stopień i rzadkość muszą się zgadzać. Przedmiot z ekwipunku zostanie zniszczony. Założony przedmiot zachowa statystyki i ulepszenia. Zapłacisz złotem, a jeśli kuźnia jest zablokowana, także jednym żetonem kuźni.',
+  },
+  'cursed-treasure': {
+    question: 'Przeklęty skarb: wziąć złoto czy walczyć z mimikiem?',
+    answer:
+      'Od 7. piętra możesz wybrać złoto bez walki lub starcie z mimikiem, który ma o 50% więcej zdrowia niż zwykły mimik ze skrzyni. Wygrana gwarantuje przedmiot co najmniej epicki. Tryb automatyczny wybiera złoto, więc wyłącz go wcześniej, jeśli chcesz walczyć.',
+  },
+  'run-history': {
+    question: 'Czy mogę udostępnić wynik wcześniejszej wyprawy?',
+    answer:
+      'Otwórz „Menu → Historia wypraw” i dotknij ikony udostępniania obok wyniku. Na urządzeniu zostaje do dziesięciu ostatnich wyników, w tym zwycięstwa, porażki i porzucone wyprawy. Nie można ich wznowić.',
   },
 }

@@ -7,10 +7,12 @@ order: 5
 question: How do I back up my progress or move it to another device?
 answer: 'Open Menu → Export/Import Data, copy the complete export and keep it outside the game. On the destination, open the same menu, paste it into the import field and confirm. Import replaces the destination player data and resets the run; it does not resume the exported room or merge two saves. Automatic backups stay on the original device and are not cloud sync.'
 faqId: save-data
-reviewed: '2026-12-19'
-gameVersion: '4.5.2'
-sourceRef: 765671a7711cfaa1c01a5cde9d596126a45c51a9
+reviewed: '2027-01-02'
+gameVersion: '4.6.1'
+sourceRef: fffe7044b5ba511cce17f453555cfe8d0abad09a
 sources:
+  - assets/js/run-history.js
+  - assets/locales/en.json
   - assets/js/main.js
   - assets/js/native-save-backup.js
   - assets/js/utility.js
@@ -34,7 +36,7 @@ related:
 | Automatic recovery backups | Recover a readable earlier state if the regular save is damaged or incomplete. Kept on the same device and installation. |
 | Export/Import Data | Keep a separate copy or transfer player progress. Stored wherever you keep the export text. Import starts a new run. |
 
-**Continue run** on the title screen shows the saved floor and room when a run can be resumed. If the game already saved a defeat, reopening it takes you back to the run summary instead of restarting the fight.
+**Continue run** on the title screen shows the saved floor and room when a run can be resumed. A saved defeat or Dungeon Monarch victory reopens the summary instead of restarting the fight. [Run History](/wiki/run-history/) lists results separately. You cannot resume those entries or transfer them with a player export.
 
 ## Export a backup
 
@@ -60,6 +62,8 @@ Auto Mode, audio and other settings stored separately from player data are not a
 
 ## How automatic recovery works
 
+After an ordinary win, the game attempts to save rewards before you tap **Claim** or **Keep**, even if no equipment dropped. For a floor guardian, the same checkpoint includes the move to the next floor.
+
 The browser version can fall back to readable local backup data. Interrupted multi-part saves can recover a complete previous checkpoint when one is available.
 
 The native **Android and iOS apps** additionally maintain **two alternating backup files** containing the character, dungeon, enemy and companions. A new file is checked before it replaces the older slot. At startup, the game checks those backups and can restore a valid snapshot when the normal save is incomplete or unreadable, or when the snapshot is newer.
@@ -69,6 +73,10 @@ Since 4.5.2, Forge actions, merchant purchases and rare rewards trigger an immed
 This recovery runs automatically; the two files are not a menu of save slots you choose between. Recovery can return you to an earlier checkpoint, so it does not guarantee that the very last action survives an interruption.
 
 All of these copies are local. They do not synchronise devices, and clearing site/app data or removing the app can remove them. Keep a manual export separately if you need an independent backup.
+
+## If you see “Local save failed”
+
+**Keep the game open and check free space.** Do not clear the game's storage to make room. If you can still open the menu, [export a copy](/wiki/save-data/#export-a-backup) before closing the game. The warning clears after a successful local save. An app backup is a separate attempt, not a guarantee.
 
 ## If the game cannot recover a save
 

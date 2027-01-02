@@ -7,10 +7,14 @@ order: 1
 question: Should I start in Hardcore?
 answer: 'Normal mode is our recommendation for learning: you keep your inventory, equipped gear and gold after death. Hardcore is available from the start if you enjoy losing those resources when you die. Start in whichever mode matches the challenge you want, but back up your save before switching an existing character to Hardcore.'
 faqId: hardcore
-reviewed: '2026-12-20'
-gameVersion: '4.5.4'
-sourceRef: 79208222e69dfb175f2aa536d36548559db070ca
+reviewed: '2027-01-02'
+gameVersion: '4.6.1'
+sourceRef: fffe7044b5ba511cce17f453555cfe8d0abad09a
 sources:
+  - assets/js/run-history.js
+  - assets/js/run-history-view.js
+  - assets/js/companion.js
+  - assets/locales/en.json
   - assets/js/main.js
   - assets/js/combat.js
   - assets/js/player.js
@@ -51,6 +55,8 @@ In both modes, death ends the current run. Your character level, experience prog
 | Equipped regular gear               | Kept        | Lost     |
 | Refine Stones, Guardian Cores and Forge Tokens | Kept | Lost |
 
+After a normal-mode defeat, **What you keep** lists any retained gear and remaining gold. Your hero restarts at level 1. Your [starting companions](/wiki/companions/#what-carries-over-to-the-next-run) also return at level 1.
+
 **Our recommendation:** begin in normal mode if you are still learning what the systems do. Hardcore is a reasonable first choice if you specifically enjoy starting over after a defeat. You do not need to complete normal mode first.
 
 Hardcore and [Curse](/wiki/curse/) are separate choices: Hardcore changes what you lose, while Curse changes the challenge of the dungeon and the tier of its loot.
@@ -81,6 +87,10 @@ On the run summary, tap **Share run** to preview a results card. Use **Copy text
 
 ## What to learn next
 
+- To compare or share an earlier result, open [Run History](/wiki/run-history/) from the menu.
+- At levels 10 and 30, [Class Mastery](/wiki/class-mastery/) improves your special ability for this run.
+- Before selling a drop with a stamp icon, check [Imprint](/wiki/imprint/).
+- From Floor 7, [Cursed Treasure](/wiki/cursed-treasure/) can offer gold or a Mimic fight.
 - To find the [Blood Altar](/wiki/blood-altar/) in 4.5.4, watch Room 1 on Floors 2–4.
 - If you are choosing between Balanced, Spoils, Sanctuary and Descent, read [Dungeon paths explained](/wiki/dungeon-paths/).
 - If you are unsure whether to equip a drop, read [Equipment explained](/wiki/equipment/).
